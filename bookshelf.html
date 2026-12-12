@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf6">
+    <meta name="description" content="A bookshelf of finished books, organized by year.">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon2.png">
+    <link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css">
+    <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap"
+        rel="stylesheet">
+    <title>Bookshelf | Elizabeth Dwenger</title>
+    <link rel="stylesheet" href="CSS/bookshelf.css">
+    <link rel="stylesheet" href="CSS/site-navigation.css">
+    <script defer src="JavaScript/site-navigation.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-inner">
+        <a class="site-nav-brand" href="index.html">Elizabeth Dwenger</a>
+        <ul class="site-nav-items">
+            <li><a class="site-nav-link" href="index.html">Projects</a></li>
+            <li class="site-nav-dropdown">
+                <details>
+                    <summary>Photography</summary>
+                    <ul class="site-nav-submenu">
+                        <li><a href="photography.html">Portraits</a></li>
+                        <li><a href="travel.html">Travel</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li class="site-nav-dropdown">
+                <details>
+                    <summary>Books</summary>
+                    <ul class="site-nav-submenu">
+                        <li><a href="bookshelf.html">Bookshelf</a></li>
+                        <li><a href="bookmarks.html">Bookmarks</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="site-nav-link" href="about.html">About</a></li>
+        </ul>
+    </div>
+</nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <span class="eyebrow">Personal reading log</span>
+            <h1 id="page-title">Books</h1>
+            <p>A shelf of books I've read or am reading, arranged by year. Select a spine to reveal its cover.</p>
+            <a class="storygraph-link" href="https://app.thestorygraph.com/profile/eliisabet" target="_blank" rel="noopener noreferrer">Find me on StoryGraph</a>
+        </section>
+        <div id="shelves"></div>
+    </main>
+
+    <footer>
+        <a href="index.html">← Back to projects</a>
+    </footer>
+
+    <script>
+        // Add cover files in JPG/bookshelf-covers/ and set cover to that relative path.
+        // Every entry has an editable sample color; change its hex code to customize that spine.
+        // The 12 read entries without Date Read use their Date Added year.
+        const books = [
+            { year: 2027, title: "Patriot: A Memoir", author: "Alexei Navalny", status: "currently-reading", cover: "patriot.jpeg", color: "#121713" },
+            { year: 2026, title: "Mees, kes teadis ussisõnu", author: "Andrus Kivirähk", status: "read", cover: "Mees_kes_teadis_ussisõnu.jpg", color: "#4F91CD" },
+            { year: 2026, title: "This Cursed Beautiful Land: A Russian-American Story", author: "Evan Gershkovich", status: "read", cover: "This Cursed Beautiful Land.webp", color: "#FFF7E3" },
+            { year: 2026, title: "How to Kill a Language: Power, Resistance, and the Race to Save Our Words", author: "Sophia Smith Galer", status: "read", cover: "How to Kill a Language.jpeg", color: "#FEFAE7" },
+            { year: 2026, title: "Revenge of the Tipping Point", author: "Malcolm Gladwell", status: "read", cover: "Revenge of the Tipping Point - Malcolm Gladwell.jpg", color: "#C2704E" },
+            { year: 2026, title: "Practical Statistics for Data Scientists: 50 Essential Concepts", author: "Peter Bruce", status: "read", cover: "Practical Statistics for Data Scientists 50 Essential Concepts - Peter Bruce.jpg", color: "#E61736" },
+            { year: 2026, title: "Strangers: A Memoir of Marriage", author: "Belle Burden", status: "read", cover: "Strangers A Memoir of Marriage - Belle Burden.jpg", color: "#4165C8" },
+            { year: 2026, title: "Daisy Jones & The Six", author: "Taylor Jenkins Reid", status: "read", cover: "Daisy Jones & The Six - Taylor Jenkins Reid.jpg", color: "#796457" },
+            { year: 2026, title: "Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection", author: "John Green", status: "read", cover: "Everything Is Tuberculosis The History and Persistence of Our Deadliest Infection - John  Green.jpg", color: "#F1DE68" },
+            { year: 2026, title: "Never Split the Difference: Negotiating as if Your Life Depended on It", author: "Chris Voss", status: "read", cover: "Never Split the Difference Negotiating as if Your Life Depended on It - Chris Voss.jpg", color: "#8B4E45" },
+            { year: 2026, title: "Kitchen Confidential: Adventures in the Culinary Underbelly", author: "Anthony Bourdain", status: "read", cover: "Kitchen Confidential Adventures in the Culinary Underbelly - Anthony Bourdain.jpg", color: "#F5F190" },
+            { year: 2026, title: "The Data Detective: Ten Easy Rules to Make Sense of Statistics", author: "Tim Harford", status: "read", cover: "the data detective.jpg", color: "#90C6BD" },
+            { year: 2026, title: "Apple in China", author: "Patrick McGee", status: "read", cover: "Apple in China - Patrick  McGee.jpg", color: "#000000" },
+            { year: 2025, title: "Perfection", author: "Vincenzo Latronico", status: "read", cover: "Perfection.jpg", color: "#0133A0" },
+            { year: 2026, title: "Fruit Fly", author: "Josh Silver", status: "read", cover: "Fruit Fly - Josh  Silver.jpg", color: "#FF9216" },
+            { year: 2026, title: "Outofshapeworthlessloser: A Memoir of Figure Skating, F*cking Up, and Figuring It Out", author: "Gracie Gold", status: "read", cover: "Outofshapeworthlessloser A Memoir of Figure Skating, Fcking Up, and Figuring It Out - Gracie Gold.jpg", color: "#8B4E45" },
+            { year: 2026, title: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", author: "James Clear", status: "read", cover: "Atomic Habits.webp", color: "#DBB893" },
+            { year: 2026, title: "Iron Gold (Red Rising Saga, #4)", author: "Pierce Brown", status: "read", cover: "Iron Gold.avif", color: "#C2704E" },
+            { year: 2026, title: "Yesteryear", author: "Caro Claire Burke", status: "read", cover: "Yesteryear.avif", color: "#4FBE8A" },
+            { year: 2025, title: "The Spy Who Came In from the Cold (George Smiley, #3)", author: "John le Carré", status: "read", cover: "The Spy Who Came In from the Cold (George Smiley, #3) - John le Carré.jpg", color: "#CCA3A0" },
+            { year: 2026, title: "Recursion", author: "Blake Crouch", status: "read", cover: "Recursion - Blake Crouch.jpg", color: "#BCC0D0" },
+            { year: 2026, title: "Project Hail Mary", author: "Andy Weir", status: "read", cover: "Project Hail Mary - Andy Weir.jpg", color: "#CFB12B" },
+            { year: 2026, title: "Deep Work: Rules for Focused Success in a Distracted World", author: "Cal Newport", status: "read", cover: "Deep Work Rules for Focused Success in a Distracted World - Cal Newport.jpg", color: "#BB7D2F" },
+            { year: 2026, title: "Humankind: A Hopeful History", author: "Rutger Bregman", status: "read", cover: "Humankind A Hopeful History - Rutger Bregman.jpg", color: "#1599D5" },
+            { year: 2026, title: "Everything I Know About Love", author: "Dolly Alderton", status: "read", cover: "Everything I Know About Love - Dolly Alderton.jpg", color: "#304965" },
+            { year: 2025, title: "The Song of Achilles", author: "Madeline Miller", status: "read", cover: "The Song of Achilles.jpg", color: "#304965" },
+            { year: 2026, title: "11/22/63", author: "Stephen King", status: "read", cover: "112263.jpg", color: "#8B4E45" },
+            { year: 2026, title: "The Seven Husbands of Evelyn Hugo", author: "Taylor Jenkins Reid", status: "read", cover: "The Seven Husbands of Evelyn Hugo - Taylor Jenkins Reid.jpg", color: "#32564F" },
+            { year: 2026, title: "Morning Star (Red Rising Saga, #3)", author: "Pierce Brown", status: "read", cover: "morning star.jpg", color: "#405B70" },
+            { year: 2026, title: "Golden Son (Red Rising Saga, #2)", author: "Pierce Brown", status: "read", cover: "Golden Son (Red Rising Saga, #2) - Pierce Brown.jpg", color: "#A88E52" },
+            { year: 2025, title: "Red Rising (Red Rising Saga, #1)", author: "Pierce Brown", status: "read", cover: "red rising.jpeg", color: "#8B4E45" },
+            { year: 2027, title: "Causal Inference: The Mixtape", author: "Scott Cunningham", status: "currently-reading", cover: "Causal Inference.jpg", color: "#C2704E" },
+            { year: 2025, title: "Designing Machine Learning Systems: An Iterative Process for Production-Ready Applications", author: "Chip Huyen", status: "read", cover: "Designing Machine Learning Systems An Iterative Process for Production-Ready Applications - Chip Huyen.jpg", color: "#C2704E" },
+            { year: 2027, title: "Hands-On Machine Learning with Scikit-Learn and TensorFlow", author: "Aurélien Géron", status: "currently-reading", cover: "Hands-On Machine Learning with Scikit-Learn and TensorFlow.jpg", color: "#796457" },
+            { year: 2025, title: "Understanding Deep Learning", author: "Simon J.D. Prince", status: "read", cover: "Understanding Deep Learning.jpg", color: "#275B59" },
+            { year: 2025, title: "Why Machines Learn: The Elegant Math Behind Modern AI", author: "Anil Ananthaswamy", status: "read", cover: "Why Machines Learn The Elegant Math Behind Modern AI - Anil Ananthaswamy.jpg", color: "#8B4E45" },
+            { year: 2027, title: "Statistical Rethinking: A Bayesian Course with Examples in R and Stan (Chapman & Hall/CRC Texts in Statistical Science)", author: "Richard McElreath", status: "currently-reading", cover: "Statistical Rethinking A Bayesian Course with Examples in R and Stan (Chapman & HallCRC Texts in Statistical Science) - Richard McElreath.jpg", color: "#8B4E45" }
+        ];
+
+        // TBR entries use [title, author, cover, color].
+        const tbrBooks = [
+            ["Guns, Germs, and Steel: The Fates of Human Societies", "Jared Diamond", "Guns, Germs, and Steel The Fates of Human Societies - Jared Diamond.jpg", "#A88E52"],
+            ["Crucial Conversations: Tools for Talking When Stakes are High", "Kerry Patterson", "Crucial Conversations Tools for Talking When Stakes are High - Kerry Patterson.jpg", "#8B4E45"],
+            ["The Nightingale", "Kristin Hannah", "The Nightingale - Kristin Hannah.jpg", "#304965"],
+            ["The Truthful Art: Data, Charts, and Maps for Communication", "Alberto Cairo", "The Truthful Art Data, Charts, and Maps for Communication - Alberto Cairo.jpg", "#7D2852"],
+            ["When Money Dies: The Nightmare Of The Weimar Hyper Inflation", "Adam Fergusson", "When Money Dies The Nightmare Of The Weimar Hyper Inflation - Adam Fergusson.jpg", "#8B4E45"],
+            ["The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century", "Walter Scheidel", "The Great Leveler Violence and the History of Inequality from the Stone Age to the Twenty-First Century - Walter Scheidel.jpg", "#343434"],
+            ["The Art of Explanation: How to Communicate with Clarity and Confidence", "Ros Atkins", "The Art of Explanation How to Communicate with Clarity and Confidence - Ros Atkins.jpg", "#C2704E"],
+            ["In the Dream House", "Carmen Maria Machado", "In the Dream House - Carmen Maria Machado.jpg", "#737C58"],
+            ["Acts of Service", "Lillian Fishman", "Acts of Service - Lillian Fishman.jpg", "#B2A28A"],
+            ["The Calamity Club", "Kathryn Stockett", "The Calamity Club - Kathryn Stockett.jpg", "#304965"],
+            ["Fair Play", "Tove Jansson", "fair_play.jpeg", "#C2704E"],
+            ["The Algebra of Wealth: A Simple Formula for Financial Security", "Scott Galloway", "The Algebra of Wealth A Simple Formula for Financial Security - Scott Galloway.jpg", "#737C58"],
+            ["The Last House on Needless Street", "Catriona Ward", "The Last House on Needless Street - Catriona Ward.jpg", "#8B4E45"],
+            ["Vile Bodies", "Evelyn Waugh", "Vile Bodies - Evelyn Waugh.jpg", "#C2704E"],
+            ["The Master and Margarita", "Mikhail Bulgakov", "The Master and Margarita - Mikhail Bulgakov.jpg", "#8B4E45"],
+            ["The Safekeep", "Yael van der Wouden", "The Safekeep - Yael van der Wouden.jpg", "#737C58"],
+            ["Draplin Design Co.: Pretty Much Everything", "Aaron James Draplin", "Draplin Design Co.jpg", "#C2704E"],
+            ["An Introduction to Statistical Learning: with Applications in Python", "Robert Tibshirani, Gareth James, Daniela Witten, Trevor Hastie, Jonathan Taylor", "An Introduction to Statistical Learning with Applications in Python - Robert Tibshirani, Gareth James, Daniela Witten, Trevor Hastie, Jonathan Taylor.jpg", "#A88E52"],
+            ["Wild Dark Shore", "Charlotte McConaghy", "Wild Dark Shore - Charlotte McConaghy.jpg", "#B2A28A"],
+            ["The Other Side of Now", "Paige Harbison", "The Other Side of Now.jpg", "#275B59"],
+            ["As Gods Among Men: A History of the Rich in the West", "Guido Alfani", "As Gods Among Men.avif", "#D3B6A0"],
+            ["These Heathens", "Mia McKenzie", "These Heathens - Mia McKenzie.jpg", "#706174"],
+            ["Cien años de soledad", "Gabriel García Márquez", "Cien años de soledad.jpg", "#154333"],
+            ["The Wager: A Tale of Shipwreck, Mutiny, and Murder", "David Grann", "The Wager A Tale of Shipwreck, Mutiny, and Murder - David Grann.jpg", "#32564F"],
+            ["The Night Manager", "John le Carré", "The Night Manager - John le Carré.jpg", "#70AAA7"],
+            ["Kuu teine pool", "Urmas Vadi", "Kuu teine pool.jpg", "#AA8B6F"],
+            ["The Bell Jar", "Sylvia Plath", "The Bell Jar - Sylvia Plath.jpg", "#304965"],
+            ["Books Burn Badly", "Manuel Rivas", "Books Burn Badly - Manuel Rivas.jpg", "#A88E52"],
+            ["The Stand", "Stephen King", "The Stand - Stephen King.jpg", "#8B4E45"],
+            ["The Algebra of Happiness: Notes on the Pursuit of Success, Love, and Meaning", "Scott Galloway", "The Algebra of Happiness Notes on the Pursuit of Success, Love, and Meaning - Scott Galloway.jpg", "#304965"],
+            ["Table for Two", "Amor Towles", "Table for Two - Amor Towles.jpg", "#8C8C8C"],
+            ["The Gulag Archipelago, Abridged Edition", "Aleksandr Solzhenitsyn", "The Gulag Archipelago, Abridged Edition - Aleksandr Solzhenitsyn.jpg", "#B2A28A"],
+            ["Boulder", "Eva Baltasar", "Boulder - Eva Baltasar.jpg", "#304965"],
+            ["The Art of Insight : How Great Visualization Designers Think", "Alberto Cairo", "The Art of Insight.jpg", "#BED0E1"],
+            ["Ficciones", "Jorge Luis Borges", "Ficciones - Jorge Luis Borges.jpg", "#C2704E"],
+            ["The Effective Executive: The Definitive Guide to Getting the Right Things Done", "Peter F. Drucker", "The Effective Executive The Definitive Guide to Getting the Right Things Done - Peter F.jpg", "#8B4E45"],
+            ["Cuando no queden más estrellas que contar", "Maria Martinez", "Cuando no queden más estrellas que contar.jpg", "#304965"],
+            ["Into Thin Air: A Personal Account of the Mt. Everest Disaster", "Jon Krakauer", "Into Thin Air A Personal Account of the Mt.jpg", "#8B4E45"],
+            ["Loomade farm", "George Orwell", "Loomade farm.jpeg", "#796457"],
+            ["The Beautiful and Damned", "F. Scott Fitzgerald", "The Beautiful and Damned - F.jpg", "#841635"],
+            ["The Art of Seduction", "Robert Greene", "The Art of Seduction - Robert Greene.jpg", "#FF2947"],
+            ["Kaput: The End of the German Miracle", "Wolfgang Münchau", "Kaput.jpg", "#D3B6A0"],
+            ["The Three-Body Problem", "Cixin Liu", "The Three-Body Problem - Cixin Liu.jpg", "#304965"],
+            ["Weapons of Math Destruction", "Cathy O'Neil", "Weapons of Math Destruction - Cathy O'Neil.jpg", "#A88E52"],
+            ["Radical Candor: Be a Kickass Boss Without Losing Your Humanity", "Kim Scott", "Radical Candor Be a Kickass Boss Without Losing Your Humanity - Kim Scott.jpg", "#8B4E45"],
+            ["Lean Analytics: Use Data to Build a Better Startup Faster", "Benjamin Yoskovitz, Alistair Croll", "Lean Analytics Use Data to Build a Better Startup Faster - Benjamin Yoskovitz, Alistair Croll.jpg", "#A88E52"],
+            ["The Chosen and the Beautiful", "Nghi Vo", "The Chosen and the Beautiful - Nghi Vo.jpg", "#275B59"],
+            ["Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing", "Ron Kohavi, Ya Xu, Diane Tang", "Trustworthy Online Controlled Experiments A Practical Guide to AB Testing - Ron Kohavi, Ya Xu, Diane Tang.jpg", "#6997CE"],
+            ["'Salem's Lot", "Stephen King", "Salem's Lot.jpg", "#07186C"],
+            ["Elektra", "Jennifer Saint", "Elektra - Jennifer Saint.jpg", "#C2704E"],
+            ["The Jazz Palace", "Mary Morris", "The Jazz Palace - Mary Morris.jpg", "#304965"],
+            ["Famesick", "Lena Dunham", "Famesick.jpg", "#A88E52"],
+            ["Outliers: The Story of Success", "Malcolm Gladwell", "Outliers The Story of Success - Malcolm Gladwell.jpg", "#706174"],
+            ["Big Swiss", "Jen Beagin", "Big Swiss - Jen Beagin.jpg", "#D3B6A0"],
+            ["Homeseeking", "Karissa Chen", "Homeseeking - Karissa Chen.jpg", "#8BD2CF"],
+            ["Build Better Products", "Laura Klein", "Build Better Products - Laura Klein.jpg", "#8B4E45"],
+            ["Five", "Ilona Bannister", "five.jpg", "#F8D5BA"],
+            ["Paradise Rot", "Jenny Hval", "Paradise Rot - Jenny Hval.jpg", "#532D36"],
+            ["Measure What Matters", "John Doerr", "Measure What Matters.jpeg", "#C2704E"],
+            ["Causal Inference and Discovery in Python: Unlock the Secrets of Modern Causal Machine Learning with DoWhy, EconML, PyTorch and More", "Aleksander Molak", "Causal Inference and Discovery in Python.jpeg", "#586CB3"],
+            ["The Power of Nuclear: The Rise, Fall and Return of Our Mightiest Energy Source", "Marco Visscher", "The Power of Nuclear.jpg", "#214B4E"],
+            ["Creativity, Inc.", "Amy Wallace, Ed Catmull", "Creativity, Inc.jpg", "#8B4E45"],
+            ["If Beale Street Could Talk", "James Baldwin", "If Beale Street Could Talk - James Baldwin.jpg", "#3898C4"],
+            ["The Fourth Turning: What the Cycles of History Tell Us about America's Next Rendezvous with Destiny", "William Strauss, Neil Howe", "The Fourth Turning What the Cycles of History Tell Us about America's Next Rendezvous with Destiny - William Strauss, Neil Howe.jpg", "#A2B3D1"],
+            ["Endling", "Maria Reva", "Endling - Maria Reva.jpg", "#29375A"],
+            ["Atmosphere", "Taylor Jenkins Reid", "Atmosphere - Taylor Jenkins Reid.jpg", "#71C5E9"],
+            ["The Ink Cloud Reader", "Kit Fan", "The Ink Cloud Reader.jpg", "#796457"],
+            ["Statistics", "Robert Pisani, David Freedman, Roger Purves", "Statistics - Robert Pisani, David Freedman, Roger Purves.jpg", "#5F6BB9"],
+            ["Fake Love Letters, Forged Telegrams, and Prison Escape Maps: Designing Graphic Props for Filmmaking", "Annie Atkins", " Fake Love Letters, Forged Telegrams, and Prison Escape Maps.jpg", "#B2A28A"],
+            ["OpenIntro Statistics", "Mine Çetinkaya-Rundel, Christopher D. Barr, David M. Diez", "OpenIntro Statistics.jpg", "#2C4F71"],
+            ["Dear Data", "Giorgia Lupi, Stefanie Posavec", "Dear Data.jpg", "#F6F7F2"],
+            ["The Price of Peace: Money, Democracy, and the Life of John Maynard Keynes", "Zachary D. Carter", "The Price of Peace Money, Democracy, and the Life of John Maynard Keynes - Zachary D.jpg", "#FFCE68"],
+            ["Small Pleasures", "Clare Chambers", "Small Pleasures.jpg", "#69B9BA"],
+            ["Triggers: Creating Behavior That Lasts--Becoming the Person You Want to Be", "Marshall Goldsmith, Mark Reiter", "Triggers Creating Behavior That Lasts--Becoming the Person You Want to Be - Marshall Goldsmith, Mark Reiter.jpg", "#9A9693"],
+            ["Circe", "Madeline Miller", "Circe - Madeline Miller.jpg", "#A88E52"],
+            ["Bayesian Statistics the Fun Way: Understanding Statistics and Probability with Star Wars, Lego, and Rubber Ducks", "Will Kurt", "Bayesian Statistics the Fun Way.jpeg", "#F2E382"],
+            ["The Devil's Financial Dictionary", "Jason Zweig", "The Devil's Financial Dictionary.jpeg", "#D64338"],
+            ["Another Country", "James Baldwin", "Another Country - James Baldwin.jpg", "#A4ABC7"],
+            ["Last Summer in the City", "Gianfranco Calligarich", "Last Summer in the City - Gianfranco Calligarich.jpg", "#C2704E"],
+            ["The Houseguest: And Other Stories", "Amparo Dávila", "The Houseguest And Other Stories - Amparo Dávila.jpg", "#737C58"],
+            ["House of Huawei: The Secret History of China's Most Powerful Company", "Eva Dou", " House of Huawei.jpeg", "#8B4E45"],
+            ["The Night Circus", "Erin Morgenstern", "The Night Circus - Erin Morgenstern.jpg", "#A7A8AC"],
+            ["Light Bringer", "Pierce Brown", "Light Bringer - Pierce Brown.jpg", "#1C171F"],
+            ["The Making of a Manager: What to Do When Everyone Looks to You", "Julie Zhuo", "The Making of a Manager What to Do When Everyone Looks to You - Julie Zhuo.jpg", "#72C5CD"],
+            ["Piiririik", "Tõnu Õnnepalu, Emil Tode", "Piiririik.jpg", "#D3D5EB"],
+            ["Start with Why: How Great Leaders Inspire Everyone to Take Action", "Simon Sinek", "Start with Why How Great Leaders Inspire Everyone to Take Action - Simon Sinek.jpg", "#F3B9C9"],
+            ["Love in the Big City", "Sang Young Park", "Love in the Big City - Sang Young Park.jpg", "#C94C9A"],
+            ["The Book You Wish Your Parents Had Read [and Your Children Will Be Glad That You Did]", "Philippa Perry", "The Book You Wish Your Parents Had Read.jpeg", "#18589D"],
+            ["Thinking, Fast and Slow", "Daniel Kahneman", "Thinking, Fast and Slow - Daniel Kahneman.jpg", "#706174"],
+            ["Oh William!", "Elizabeth Strout", "Oh William! - Elizabeth Strout.jpg", ""],
+            ["The House Across the Lake", "Riley Sager", "The House Across the Lake.jpg", "#000000"],
+            ["The Book of Why: The New Science of Cause and Effect", "Judea Pearl, Dana Mackenzie", "The Book of Why The New Science of Cause and Effect - Judea Pearl, Dana Mackenzie.jpg", "#FFFFFF"],
+            ["The Paris Wife", "Paula McLain", "The Paris Wife - Paula McLain.jpg", "#B2252B"],
+            ["How to Get Filthy Rich in Rising Asia", "Mohsin Hamid", "How to Get Filthy Rich in Rising Asia - Mohsin Hamid.jpg", "#ADC8CF"],
+            ["Supercommunicators: How to Unlock the Secret Language of Connection", "Charles Duhigg", "Supercommunicators How to Unlock the Secret Language of Connection - Charles Duhigg.jpg", "#FAFBF6"],
+            ["Scrum: The Art of Doing Twice the Work in Half the Time", "J. J. Sutherland, Jeff Sutherland", "Scrum The Art of Doing Twice the Work in Half the Time - J. J.jpg", "#BC0632"],
+            ["Taipei Story", "R.F. Kuang", "Taipei Story - R.F.jpg", "#1A2539"],
+            ["Thinking in Systems: A Primer", "Donella H. Meadows", "Thinking in Systems A Primer - Donella H.jpg", "#C2704E"],
+            ["Happy Hour", "Marlowe Granados", "Happy Hour - Marlowe Granados.jpg", "#E9C7DC"],
+            // ["Getting Things Done: The Art of Stress-Free Productivity", "David Allen", "Getting Things Done The Art of Stress-Free Productivity - David Allen.jpg", "#6b194c"],
+            ["Talking to My Daughter About the Economy: or, How Capitalism Works—and How It Fails", "Yanis Varoufakis", "Talking to My Daughter About the Economy.jpg", "#D8522F"],
+            ["The Well of Loneliness", "Radclyffe Hall", "The Well of Loneliness.jpg", "#D3B6A0"],
+            ["Emma", "Jane Austen", "Emma - Jane Austen.jpg", "#000000"],
+            ["Água Viva", "Clarice Lispector", "Água Viva - Clarice Lispector.jpg", "#C2704E"],
+            ["Inspired: How to Create Tech Products Customers Love", "Marty Cagan", "Inspired How to Create Tech Products Customers Love - Marty Cagan.jpg", "#FFC55A"],
+            ["AI Engineering: Building Applications with Foundation Models", "Chip Huyen", "AI Engineering Building Applications with Foundation Models - Chip Huyen.jpg", "#796457"],
+            ["Pilgrim at Tinker Creek", "Annie Dillard", "Pilgrim at Tinker Creek - Annie Dillard.jpg", "#AFABB6"],
+            ["The Paper Menagerie", "Ken Liu", "The Paper Menagerie.jpg", "#A65A37"],
+            ["A Court of Thorns and Roses", "Sarah J. Maas", "A Court of Thorns and Roses - Sarah J.jpg", "#EF3B4B"],
+            ["The Storm Before the Storm: The Beginning of the End of the Roman Republic", "Mike Duncan", "The Storm Before the Storm The Beginning of the End of the Roman Republic - Mike Duncan.jpg", "#BFB2A1"],
+            ["The Devil in the White City", "Erik Larson", "The Devil in the White City - Erik Larson.jpg", "#304965"],
+            ["The Architecture of Happiness", "Alain de Botton", "The Architecture of Happiness - Alain de Botton.jpg", "#A88E52"],
+            ["The Little Book of Common Sense Investing: The Only Way to Guarantee Your Fair Share of Stock Market Returns", "John C. Bogle", "The Little Book of Common Sense Investing The Only Way to Guarantee Your Fair Share of Stock Market Returns - John C.jpg", "#7A1600"],
+            ["Four Thousand Weeks: Time Management for Mortals", "Oliver Burkeman", "Four Thousand Weeks Time Management for Mortals - Oliver Burkeman.jpg", "#F2EBDB"],
+            ["The Secret History", "Donna Tartt", "The Secret History - Donna Tartt.jpg", "#000000"],
+            ["Martyr!", "Kaveh Akbar", "Martyr! - Kaveh Akbar.jpg", "#F9CC54"],
+            ["Machine Learning Engineering in Action", "Ben Wilson", "Machine Learning Engineering in Action.jpeg", "#690D0D"],
+            ["Designing Data-Intensive Applications", "Martin Kleppmann", "Designing Data-Intensive Applications.jpg", "#B2A28A"]
+        ].map(([title, author, cover, color]) => ({
+            year: "TBR",
+            title,
+            author,
+            status: "to-read",
+            cover: cover || undefined,
+            color: color || undefined
+        }));
+
+        books.push(...tbrBooks);
+
+        function colorForTitle(title) {
+            let hash = 0;
+            for (const character of title.toLocaleLowerCase()) {
+                hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
+            }
+            const hue = hash % 360;
+            const saturation = 52 + ((hash >>> 9) % 13);
+            const lightness = 22 + ((hash >>> 17) % 6);
+            return [`hsl(${hue} ${saturation}% ${lightness}%)`, "#fffdf2"];
+        }
+        function contrastingInk(hexColor) {
+            const hex = hexColor.slice(1);
+            if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) {
+                throw new Error(`Invalid book color "${hexColor}". Use a 3- or 6-digit hex color.`);
+            }
+            const digits = hex.length === 3 ? [...hex].map((digit) => digit + digit) : hex.match(/../g);
+            const luminanceOf = (channels) => channels
+                .map((digit) => parseInt(digit, 16) / 255)
+                .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+                .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+            const luminance = luminanceOf(digits);
+            const lightContrast = (luminanceOf(["ff", "fd", "f2"]) + 0.05) / (luminance + 0.05);
+            const darkContrast = (luminance + 0.05) / (luminanceOf(["1b", "1b", "1b"]) + 0.05);
+            return lightContrast >= darkContrast ? "#fffdf2" : "#1b1b1b";
+        }
+        const shelves = document.querySelector("#shelves");
+        const years = [...new Set(books.map((book) => book.year))].sort((a, b) =>
+            a === "TBR" ? 1 : b === "TBR" ? -1 : b - a
+        );
+
+        if (books.length === 0) {
+            const emptyState = document.createElement("p");
+            emptyState.className = "empty-state";
+            const heading = document.createElement("strong");
+            heading.textContent = "Your bookshelf is ready for your books.";
+            const instructions = document.createElement("span");
+            instructions.textContent = "Add entries to the books list in this page using your own reading history. Each book needs a title, author, and year; cover images are optional.";
+            emptyState.append(heading, instructions);
+            shelves.append(emptyState);
+        }
+
+        for (const year of years) {
+            const yearBooks = books.filter((book) => year === "TBR"
+                ? book.year === "TBR"
+                : Number(book.year) === year
+            );
+            const section = document.createElement("section");
+            section.className = "year-section";
+            section.setAttribute("aria-labelledby", `year-${year}`);
+
+            const heading = document.createElement("div");
+            heading.className = "year-heading";
+            const titleGroup = document.createElement("div");
+            titleGroup.className = "year-title-group";
+            const yearTitle = document.createElement("h2");
+            yearTitle.id = `year-${year}`;
+            yearTitle.textContent = year;
+            titleGroup.append(yearTitle);
+            if (year === "TBR") {
+                const description = document.createElement("p");
+                description.className = "tbr-description";
+                description.textContent = "My TBR (“to be read”) shelf collects books I’m looking forward to reading.";
+                titleGroup.append(description);
+            }
+            const count = document.createElement("span");
+            count.className = "year-count";
+            count.textContent = `${yearBooks.length} ${yearBooks.length === 1 ? "book" : "books"}`;
+            heading.append(titleGroup, count);
+
+            const scroll = document.createElement("div");
+            scroll.className = "shelf-scroll";
+            scroll.setAttribute("role", "region");
+            scroll.setAttribute("aria-label", year === "TBR"
+                ? "Books to be read; scroll horizontally"
+                : `Books read or being read in ${year}; scroll horizontally`
+            );
+            const shelf = document.createElement("div");
+            shelf.className = "shelf";
+
+            yearBooks.forEach((book, index) => {
+                const button = document.createElement("button");
+                button.className = "book";
+                button.type = "button";
+                button.setAttribute("aria-expanded", "false");
+                const currentlyReading = book.status === "currently-reading";
+                const toRead = book.status === "to-read";
+                const statusLabel = toRead ? "To read: " : currentlyReading ? "Currently reading: " : "";
+                button.setAttribute("aria-label", `${statusLabel}Reveal cover for ${book.title} by ${book.author}`);
+                button.title = `${book.title} by ${book.author}`;
+                const colorYear = typeof year === "number" ? year : 0;
+                const height = 15 + ((index + colorYear) % 3) * 0.16;
+                const [defaultColor, defaultInk] = colorForTitle(book.title);
+                const color = book.color || defaultColor;
+                const textColor = book.color ? contrastingInk(book.color) : defaultInk;
+                button.style.setProperty("--book-height", `${height}rem`);
+                button.style.setProperty("--book-color", color);
+                button.style.setProperty("--book-ink", textColor);
+
+                const bookInner = document.createElement("span");
+                bookInner.className = "book-inner";
+                const back = document.createElement("span");
+                back.className = "book-back";
+                back.setAttribute("aria-hidden", "true");
+                const fore = document.createElement("span");
+                fore.className = "book-fore";
+                fore.setAttribute("aria-hidden", "true");
+
+                const spine = document.createElement("span");
+                spine.className = "book-spine spine-copy";
+                spine.setAttribute("aria-hidden", "true");
+                const spineTitle = document.createElement("span");
+                spineTitle.className = "spine-title";
+                spineTitle.textContent = book.title.split(/[:(\[]/, 1)[0].trim();
+                const spineAuthor = document.createElement("span");
+                spineAuthor.className = "spine-author";
+                const authorParts = book.author.trim().split(/\s+/);
+                const lastTwoParts = authorParts.slice(-2);
+                spineAuthor.textContent = lastTwoParts[0]?.toLowerCase() === "le"
+                    ? lastTwoParts.join(" ")
+                    : authorParts[authorParts.length - 1];
+                const mark = document.createElement("span");
+                mark.className = "spine-mark";
+                mark.textContent = currentlyReading ? "◷" : toRead ? "◇" : "◆";
+                spine.append(spineTitle, spineAuthor, mark);
+
+                const cover = document.createElement("span");
+                cover.className = "book-cover";
+                cover.setAttribute("aria-hidden", "true");
+                const image = document.createElement("img");
+                image.alt = `Cover of ${book.title}`;
+                image.hidden = true;
+                const placeholder = document.createElement("span");
+                placeholder.className = "cover-placeholder";
+                placeholder.textContent = "Cover image not added";
+                cover.append(image, placeholder);
+
+                if (book.cover) {
+                    image.addEventListener("load", () => {
+                        placeholder.hidden = true;
+                        button.style.setProperty("--cover-ratio", String(image.naturalWidth / image.naturalHeight));
+                    });
+                    image.addEventListener("error", () => {
+                        image.hidden = true;
+                        placeholder.hidden = false;
+                    });
+                    image.src = `JPG/bookshelf-covers/${encodeURIComponent(book.cover)}`;
+                    image.hidden = false;
+                }
+
+                button.addEventListener("click", () => {
+                    const isOpen = button.classList.toggle("is-open");
+                    button.setAttribute("aria-expanded", String(isOpen));
+                    button.setAttribute("aria-label", `${statusLabel}${isOpen ? "Hide" : "Reveal"} cover for ${book.title} by ${book.author}`);
+                    cover.setAttribute("aria-hidden", String(!isOpen));
+                });
+                bookInner.append(back, fore, spine, cover);
+                button.append(bookInner);
+                shelf.append(button);
+            });
+
+            scroll.append(shelf);
+            section.append(heading, scroll);
+            shelves.append(section);
+        }
+    </script>
+</body>
+
+</html>

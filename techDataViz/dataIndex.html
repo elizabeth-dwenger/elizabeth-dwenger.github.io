@@ -17,9 +17,39 @@
     <link href="normalize.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Work+Sans:300,400,500,600,700" rel="stylesheet">
     <link href="dataIndex.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/site-navigation.css">
+    <script defer src="../JavaScript/site-navigation.js"></script>
 </head>
 
 <body>
+<nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-inner">
+        <a class="site-nav-brand" href="../index.html">Elizabeth Dwenger</a>
+        <ul class="site-nav-items">
+            <li><a class="site-nav-link" href="../index.html">Projects</a></li>
+            <li class="site-nav-dropdown">
+                <details>
+                    <summary>Photography</summary>
+                    <ul class="site-nav-submenu">
+                        <li><a href="../photography.html">Portraits</a></li>
+                        <li><a href="../travel.html">Travel</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li class="site-nav-dropdown">
+                <details>
+                    <summary>Books</summary>
+                    <ul class="site-nav-submenu">
+                        <li><a href="../bookshelf.html">Bookshelf</a></li>
+                        <li><a href="../bookmarks.html">Bookmarks</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="site-nav-link" href="../about.html">About</a></li>
+        </ul>
+    </div>
+</nav>
+
     <div class="masthead">
         <div class="text">
             <h1>Is the<br>Tech Industry<br>Sexist?</h1>

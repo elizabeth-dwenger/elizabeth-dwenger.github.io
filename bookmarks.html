@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf6">
+    <meta name="description" content="Articles, essays, tools, and videos Elizabeth has saved from around the web.">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon2.png">
+    <link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css">
+    <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap"
+        rel="stylesheet">
+    <title>Bookmarks | Elizabeth Dwenger</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #fafaf6;
+            --ink: #1b1b1b;
+            --muted: #635a56;
+            --teal: #00afa0;
+            --navy: #01284a;
+            --rule: #d7d4cb;
+            --serif: ivypresto-display, "Playfair Display", Georgia, serif;
+            --sans: "Overpass", sans-serif;
+            --mono: "Overpass Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header,
+        main,
+        footer {
+            width: min(100% - 3rem, 1200px);
+            margin-inline: auto;
+        }
+
+        .site-header {
+            padding: 1rem 0;
+        }
+
+        .main-menu,
+        .main-menu .right {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .main-menu {
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .main-menu .right {
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: clamp(.8rem, 3vw, 2rem);
+        }
+
+        .main-menu a {
+            text-decoration: none;
+        }
+
+        .main-menu .brand,
+        .main-menu .right a {
+            font-family: var(--mono);
+            font-size: .75rem;
+            letter-spacing: -.01em;
+            text-transform: uppercase;
+        }
+
+        .main-menu a:hover,
+        .main-menu a:focus-visible {
+            color: var(--teal);
+        }
+
+        main {
+            padding-bottom: 5rem;
+        }
+
+        .intro {
+            padding: clamp(4rem, 11vw, 9rem) 0 clamp(3rem, 8vw, 6rem);
+        }
+
+        .eyebrow,
+        .bookmark-count,
+        .bookmark-url,
+        .tag-button,
+        footer {
+            font-family: var(--mono);
+            font-size: .75rem;
+        }
+
+        .eyebrow {
+            color: var(--teal);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            font-family: var(--serif);
+            font-weight: 300;
+        }
+
+        h1 {
+            margin: .4rem 0 .6rem;
+            color: var(--navy);
+            font-size: clamp(4rem, 11vw, 9rem);
+            line-height: .95;
+            letter-spacing: .01em;
+        }
+
+        .intro p {
+            max-width: 35rem;
+            margin: 1.25rem 0 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.7;
+        }
+
+        .tag-section {
+            padding: 1.5rem 0 2rem;
+            border-top: 1px solid var(--rule);
+        }
+
+        .tag-heading,
+        .list-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .tag-heading h2,
+        .list-heading h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-top: 1rem;
+        }
+
+        .tag-button {
+            min-height: 2rem;
+            padding: .35rem .7rem;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        .tag-button:hover {
+            border-color: var(--teal);
+            color: var(--navy);
+        }
+
+        .tag-button[aria-pressed="true"] {
+            border-color: var(--navy);
+            background: var(--navy);
+            color: var(--paper);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 3px;
+        }
+
+        .list-heading {
+            margin: 2rem 0 1rem;
+            padding-bottom: .8rem;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .bookmark-count {
+            flex: 0 0 auto;
+            color: var(--muted);
+        }
+
+        .bookmark-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .bookmark-item {
+            padding: .9rem 0;
+            border-bottom: 1px dotted var(--rule);
+        }
+
+        .bookmark-topline {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .bookmark-title {
+            overflow: hidden;
+            color: var(--navy);
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            font-weight: 400;
+            text-decoration-thickness: 1px;
+            text-underline-offset: .2em;
+            text-overflow: ellipsis;
+        }
+
+        .bookmark-title:hover {
+            color: var(--teal);
+        }
+
+        .bookmark-rule {
+            flex: 1 1 auto;
+            min-width: 1rem;
+            border-bottom: 1px dotted var(--rule);
+        }
+
+        .bookmark-url {
+            flex: 0 0 auto;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .bookmark-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .35rem .75rem;
+            margin-top: .5rem;
+        }
+
+        .bookmark-tag {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: .7rem;
+        }
+
+        .empty-state {
+            padding: 2rem 0;
+            color: var(--muted);
+        }
+
+        footer {
+            padding: 1rem 0 2rem;
+            border-top: 1px dotted var(--rule);
+            color: var(--muted);
+        }
+
+        @media (max-width: 640px) {
+            .site-header,
+            main,
+            footer {
+                width: min(100% - 2rem, 1200px);
+            }
+
+            .main-menu {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: .8rem;
+            }
+
+            .main-menu .right {
+                justify-content: flex-start;
+                gap: .6rem 1rem;
+            }
+
+            .bookmark-topline {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: .25rem .75rem;
+            }
+
+            .bookmark-title {
+                flex: 1 1 100%;
+                order: 0;
+            }
+
+            .bookmark-rule {
+                display: none;
+            }
+
+            .bookmark-url {
+                order: 1;
+                text-align: left;
+            }
+
+            .bookmark-tags {
+                margin-top: .35rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="CSS/site-navigation.css">
+    <script defer src="JavaScript/site-navigation.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-inner">
+        <a class="site-nav-brand" href="index.html">Elizabeth Dwenger</a>
+        <ul class="site-nav-items">
+            <li><a class="site-nav-link" href="index.html">Projects</a></li>
+            <li class="site-nav-dropdown">
+                <details>
+                    <summary>Photography</summary>
+                    <ul class="site-nav-submenu">
+                        <li><a href="photography.html">Portraits</a></li>
+                        <li><a href="travel.html">Travel</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li class="site-nav-dropdown">
+                <details>
+                    <summary>Books</summary>
+                    <ul class="site-nav-submenu">
+                        <li><a href="bookshelf.html">Bookshelf</a></li>
+                        <li><a href="bookmarks.html">Bookmarks</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="site-nav-link" href="about.html">About</a></li>
+        </ul>
+    </div>
+</nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <span class="eyebrow">Saved from around the web</span>
+            <h1 id="page-title">Bookmarks</h1>
+            <p>Articles, essays, tools, and videos I want to come back to. Browse the collection by topic.</p>
+        </section>
+
+        <section class="tag-section" aria-labelledby="topics-title">
+            <div class="tag-heading">
+                <h2 id="topics-title">Topics</h2>
+            </div>
+            <div class="tag-cloud" id="tag-cloud" aria-label="Filter bookmarks by topic"></div>
+        </section>
+
+        <section aria-labelledby="bookmark-list-title">
+            <div class="list-heading">
+                <h2 id="bookmark-list-title">All bookmarks</h2>
+                <span class="bookmark-count" id="bookmark-count" aria-live="polite"></span>
+            </div>
+            <ul class="bookmark-list" id="bookmark-list"></ul>
+            <p class="empty-state" id="empty-state" hidden>No bookmarks have this topic yet.</p>
+            <noscript>
+                <p class="empty-state">Enable JavaScript to view and filter the bookmark list.</p>
+            </noscript>
+        </section>
+    </main>
+
+    <footer>
+        <a href="index.html">← Back to projects</a>
+    </footer>
+
+    <script>
+        const bookmarks = [
+            {
+                title: "4 Skills the Next Generation of Data Scientists Needs to Develop",
+                href: "https://hbr.org/2023/09/4-skills-the-next-generation-of-data-scientists-needs-to-develop",
+                site: "hbr.org",
+                tags: ["data-science"]
+            },
+            {
+                title: "Detecting and Avoiding Bucket Imbalance in A/B Tests",
+                href: "https://blog.x.com/engineering/en_us/a/2015/detecting-and-avoiding-bucket-imbalance-in-ab-tests",
+                site: "blog.x.com",
+                tags: ["data-science", "experimentation", "statistics"]
+            },
+            {
+                title: "MECE: I Invented It, So I Get to Say How to Pronounce It",
+                href: "https://www.mckinsey.com/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it",
+                site: "mckinsey.com",
+                tags: ["inspiration"]
+            },
+            {
+                title: "A/B Test Sample Size Calculator",
+                href: "https://www.evanmiller.org/ab-testing/sample-size.html",
+                site: "evanmiller.org",
+                tags: ["data-science", "experimentation", "statistics"]
+            },
+            {
+                title: "Power",
+                href: "https://chabefer.github.io/STCI/Power.html",
+                site: "chabefer.github.io",
+                tags: ["causal-inference", "statistics"]
+            },
+            {
+                title: "How Booking.com Increases the Power of Online Experiments with CUPED",
+                href: "https://booking.ai/how-booking-com-increases-the-power-of-online-experiments-with-cuped-995d186fff1d",
+                site: "booking.ai",
+                tags: ["data-science", "experimentation", "statistics"]
+            },
+            {
+                title: "CUPED: A Method for Improving Experiment Sensitivity",
+                href: "https://www.statsig.com/blog/cuped",
+                site: "statsig.com",
+                tags: ["data-science", "experimentation", "statistics"]
+            },
+            {
+                title: "Statistical Tools for Causal Inference",
+                href: "https://chabefer.github.io/STCI/STCI.pdf",
+                site: "chabefer.github.io",
+                tags: ["causal-inference", "statistics"]
+            },
+            {
+                title: "Google's OKR Playbook",
+                href: "https://www.whatmatters.com/resources/google-okr-playbook",
+                site: "whatmatters.com",
+                tags: ["okrs", "productivity"]
+            },
+            {
+                title: "Causal Inference Course",
+                href: "https://www.bradyneal.com/causal-inference-course",
+                site: "bradyneal.com",
+                tags: ["causal-inference"]
+            },
+            {
+                title: "Isometric NYC",
+                href: "https://cannoneyed.com/isometric-nyc/?ref=weirdlittleapps",
+                site: "cannoneyed.com",
+                tags: ["data-visualization", "design"]
+            },
+            {
+                title: "A Beginner's Guide to Neural Networks",
+                href: "https://victorzhou.com/blog/intro-to-neural-networks/",
+                site: "victorzhou.com",
+                tags: ["ai", "machine-learning"]
+            },
+            {
+                title: "Backpropagation",
+                href: "https://people.willamette.edu/~gorr/classes/cs449/backprop.html",
+                site: "willamette.edu",
+                tags: ["ai", "machine-learning"]
+            },
+            {
+                title: "30 Papers",
+                href: "https://30papers.com/",
+                site: "30papers.com",
+                tags: ["machine-learning", "reading"]
+            },
+            {
+                title: "Designing Beyond Beige",
+                href: "https://buzzusborne.com/writing/designing-beyond-beige/",
+                site: "buzzusborne.com",
+                tags: ["design"]
+            },
+            {
+                title: "Reasons to Website",
+                href: "https://bellkiosk.website/blog/reasons-to-website.html",
+                site: "bellkiosk.website",
+                tags: ["design", "inspiration"]
+            },
+            {
+                title: "Dithering, Part 1",
+                href: "https://visualrambling.space/dithering-part-1/",
+                site: "visualrambling.space",
+                tags: ["art", "design", "data-visualization"]
+            },
+            {
+                title: "100 Dataviz Project",
+                href: "https://100.datavizproject.com/",
+                site: "100.datavizproject.com",
+                tags: ["data-visualization", "inspiration"]
+            },
+            {
+                title: "Why I Finally Quit Spotify",
+                href: "https://www.newyorker.com/culture/infinite-scroll/why-i-finally-quit-spotify",
+                site: "newyorker.com",
+                tags: ["music"]
+            },
+            {
+                title: "Artemis Timeline",
+                href: "https://artemistimeline.com/",
+                site: "artemistimeline.com",
+                tags: ["data-visualization", "inspiration"]
+            },
+            {
+                title: "Skate Time Finder",
+                href: "https://skatetimefinder.com/",
+                site: "skatetimefinder.com",
+                tags: ["figure-skating"]
+            }
+        ];
+
+        const tagOrder = [
+            "design", "ai", "photography", "art", "typography", "data-visualization", "analog",
+            "inspiration", "try-it-later", "movies", "music", "personal-finance", "data-science",
+            "causal-inference", "machine-learning", "figure-skating", "oil-pastel", "ballet",
+            "weight-lifting", "jazz", "cocktails", "card-games", "floral-arrangements",
+            "skiing", "reading", "hiking", "yoga", "pilates", "cycling", "wine-tasting", "spanish",
+            "thrifting", "experimentation", "statistics", "okrs", "productivity"
+        ];
+
+        const tagCloud = document.querySelector("#tag-cloud");
+        const bookmarkList = document.querySelector("#bookmark-list");
+        const bookmarkCount = document.querySelector("#bookmark-count");
+        const emptyState = document.querySelector("#empty-state");
+        let activeTag = "";
+
+        function createTagButton(tag) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "tag-button";
+            button.dataset.tag = tag;
+            button.setAttribute("aria-pressed", String(activeTag === tag));
+            button.textContent = `#${tag}`;
+            return button;
+        }
+
+        const allButton = document.createElement("button");
+        allButton.type = "button";
+        allButton.className = "tag-button";
+        allButton.dataset.tag = "";
+        allButton.setAttribute("aria-pressed", "true");
+        allButton.textContent = `All ${bookmarks.length}`;
+        tagCloud.append(allButton);
+
+        tagOrder.forEach((tag) => tagCloud.append(createTagButton(tag)));
+
+        function renderBookmarks() {
+            const visibleBookmarks = activeTag
+                ? bookmarks.filter((bookmark) => bookmark.tags.includes(activeTag))
+                : bookmarks;
+            bookmarkList.replaceChildren();
+
+            for (const bookmark of visibleBookmarks) {
+                const item = document.createElement("li");
+                item.className = "bookmark-item";
+
+                const topLine = document.createElement("div");
+                topLine.className = "bookmark-topline";
+                const link = document.createElement("a");
+                link.className = "bookmark-title";
+                link.href = bookmark.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = bookmark.title;
+                const rule = document.createElement("span");
+                rule.className = "bookmark-rule";
+                rule.setAttribute("aria-hidden", "true");
+                const site = document.createElement("span");
+                site.className = "bookmark-url";
+                site.textContent = bookmark.site;
+                topLine.append(link, rule, site);
+
+                item.append(topLine);
+                if (bookmark.tags.length) {
+                    const tags = document.createElement("div");
+                    tags.className = "bookmark-tags";
+                    tags.setAttribute("aria-label", "Topics");
+                    for (const tag of bookmark.tags) {
+                        const label = document.createElement("span");
+                        label.className = "bookmark-tag";
+                        label.textContent = `#${tag}`;
+                        tags.append(label);
+                    }
+                    item.append(tags);
+                }
+
+                bookmarkList.append(item);
+            }
+
+            bookmarkCount.textContent = `${visibleBookmarks.length} ${visibleBookmarks.length === 1 ? "bookmark" : "bookmarks"}`;
+            emptyState.hidden = visibleBookmarks.length !== 0;
+        }
+
+        tagCloud.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-tag]");
+            if (!button) return;
+
+            activeTag = button.dataset.tag;
+            tagCloud.querySelectorAll("button[data-tag]").forEach((tagButton) => {
+                tagButton.setAttribute("aria-pressed", String(tagButton.dataset.tag === activeTag));
+            });
+            document.querySelector("#bookmark-list-title").textContent = activeTag
+                ? `#${activeTag}`
+                : "All bookmarks";
+            renderBookmarks();
+        });
+
+        renderBookmarks();
+    </script>
+</body>
+
+</html>

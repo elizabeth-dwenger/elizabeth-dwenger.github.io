@@ -1,0 +1,436 @@
+:root {
+    color-scheme: light;
+    --paper: #fafaf6;
+    --ink: #1b1b1b;
+    --muted: #635a56;
+    --teal: #00afa0;
+    --navy: #01284a;
+    --rule: #d7d4cb;
+    --serif: ivypresto-display, "Playfair Display", Georgia, serif;
+    --sans: "Overpass", sans-serif;
+    --mono: "Overpass Mono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+}
+
+a {
+    color: inherit;
+}
+
+.site-header {
+    width: min(100% - 3rem, 1200px);
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+.main-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-menu a {
+    text-decoration: none;
+}
+
+.main-menu .brand,
+.main-menu .right a {
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+}
+
+.main-menu .right {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: clamp(.8rem, 3vw, 2rem);
+    padding: 0;
+    list-style: none;
+}
+
+.main-menu a:hover,
+.main-menu a:focus-visible {
+    color: var(--teal);
+}
+
+main {
+    width: min(100% - 3rem, 1200px);
+    margin: 0 auto;
+}
+
+.intro {
+    padding: clamp(3.5rem, 10vw, 8.5rem) 0 clamp(3rem, 8vw, 6rem);
+}
+
+.eyebrow,
+.year-count,
+.hint {
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    color: var(--teal);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+}
+
+h1 {
+    margin: .4rem 0 .6rem;
+    font-size: clamp(4rem, 11vw, 9rem);
+    line-height: .95;
+    letter-spacing: .01em;
+}
+
+.intro p {
+    max-width: none;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.7;
+}
+
+.storygraph-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--teal);
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .04em;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-transform: uppercase;
+}
+
+.storygraph-link:hover,
+.storygraph-link:focus-visible {
+    color: var(--navy);
+}
+
+.hint {
+    margin-top: 2rem;
+    color: var(--muted);
+}
+
+#shelves {
+    padding: 1rem 0 5rem;
+}
+
+.year-section {
+    padding: 2.5rem 0 1.75rem;
+}
+
+.year-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.year-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+}
+
+.year-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.tbr-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.7;
+}
+
+.year-count {
+    color: var(--muted);
+}
+
+.shelf-scroll {
+    overflow-x: auto;
+    padding: .5rem .15rem 1rem;
+    scrollbar-color: #b6b0a7 transparent;
+    scrollbar-width: thin;
+}
+
+.shelf {
+    display: flex;
+    align-items: flex-end;
+    gap: .2rem;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 .25rem .55rem;
+    border-bottom: 8px solid #c9c4b8;
+    box-shadow: 0 5px 0 #e7e4dc;
+}
+
+.empty-state {
+    margin: 2rem 0;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px dotted var(--rule);
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.empty-state strong {
+    display: block;
+    margin-bottom: .5rem;
+    color: var(--navy);
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+}
+
+.empty-state code {
+    color: var(--navy);
+    font-family: var(--mono);
+    font-size: .9em;
+}
+
+@property --open {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+.book {
+    --t: clamp(2.75rem, 3.8vw, 3.35rem); /* spine thickness */
+    --h: calc(var(--book-height, 15rem) * 1.3); /* book height */
+    --cr: var(--cover-ratio, .66);
+    --cw: calc(var(--h) * var(--cr)); /* boxier covers get wider, not shorter */
+    --open-angle: 20deg;
+    --open-perspective: .931;
+    --open-w: calc((var(--cw) * cos(var(--open-angle)) + var(--t) * sin(var(--open-angle))) * var(--open-perspective));
+    --open: 0;
+    position: relative;
+    flex: 0 0 auto;
+    width: calc(var(--t) + (var(--open-w) - var(--t)) * var(--open));
+    height: var(--h);
+    margin-inline: calc(var(--h) * .06 * var(--open));
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 900px;
+    transition: --open .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.book-inner {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--cw);
+    transform-style: preserve-3d;
+    transform-origin: left center calc(var(--t) * -1);
+    transform: translateZ(calc(var(--t) * (1 - var(--open)))) rotateY(calc(90deg - (90deg - var(--open-angle)) * var(--open)));
+}
+
+.book-back,
+.book-cover {
+    position: absolute;
+    inset: 0;
+}
+
+.book-back {
+    transform: translateZ(calc(var(--t) * -1));
+    background: var(--book-color);
+}
+
+.book-spine {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    width: var(--t);
+    height: 100%;
+    overflow: hidden;
+    background: var(--book-color);
+    color: var(--book-ink, #f8f8f2);
+    box-shadow: inset 1px 0 2px #ffffff42, inset -2px 0 2px #00000020, 1px 1px 2px #00000026;
+    transform-origin: right;
+    transform: rotateY(-90deg);
+}
+
+.book-fore {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--t);
+    height: 100%;
+    background: #f2f0eb;
+    transform: rotateY(90deg);
+    transform-origin: left;
+}
+
+.book-cover {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #e7e4dc;
+    box-shadow: 2px 2px 5px #00000026;
+    border-radius: 2px 4px 3px 1px;
+}
+
+.book-cover img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-cover img[hidden] {
+    display: none;
+}
+
+.cover-placeholder {
+    padding: .8rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .7rem;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.book:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.book.is-open {
+    --open: 1;
+    z-index: 5;
+}
+
+/* No width or height here: it would override the thin .book-spine size */
+.spine-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .75rem .1rem;
+    gap: .5rem;
+    writing-mode: vertical-rl;
+    text-align: center;
+}
+
+.spine-title,
+.spine-author {
+    overflow: hidden;
+    max-height: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spine-title {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.1;
+}
+
+.spine-author {
+    flex-shrink: 0;
+    max-height: 40%;
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .04em;
+    opacity: .8;
+}
+
+.spine-mark {
+    font-size: .55rem;
+    opacity: .75;
+}
+
+.book-cover:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: -3px;
+}
+
+footer {
+    width: min(100% - 3rem, 1200px);
+    margin: 0 auto;
+    padding: 1.5rem 0 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .75rem;
+    text-transform: uppercase;
+}
+
+footer a {
+    text-underline-offset: .25em;
+}
+
+@media (max-width: 600px) {
+    .site-header,
+    main,
+    footer {
+        width: min(100% - 2rem, 1200px);
+    }
+
+    .main-menu {
+        align-items: flex-start;
+    }
+
+    .main-menu .right {
+        gap: .55rem .85rem;
+    }
+
+    .main-menu .brand,
+    .main-menu .right a {
+        font-size: .64rem;
+    }
+
+    .book {
+        --t: 2.4rem;
+        --h: calc(var(--book-height, 15rem) * 1.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
