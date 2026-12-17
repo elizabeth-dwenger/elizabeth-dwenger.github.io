@@ -382,6 +382,10 @@
                         image.hidden = true;
                         placeholder.hidden = false;
                     });
+                    if (!toRead) {
+                        image.src = `JPG/bookshelf-covers/${encodeURIComponent(book.cover)}`;
+                        image.hidden = false;
+                    }
                 }
 
                 button.addEventListener("click", () => {
@@ -389,7 +393,7 @@
                     button.setAttribute("aria-expanded", String(isOpen));
                     button.setAttribute("aria-label", `${statusLabel}${isOpen ? "Hide" : "Reveal"} cover for ${book.title} by ${book.author}`);
                     cover.setAttribute("aria-hidden", String(!isOpen));
-                    if (isOpen && book.cover && !image.hasAttribute("src")) {
+                    if (isOpen && toRead && book.cover && !image.hasAttribute("src")) {
                         image.src = `JPG/bookshelf-covers/${encodeURIComponent(book.cover)}`;
                         image.hidden = false;
                     }
