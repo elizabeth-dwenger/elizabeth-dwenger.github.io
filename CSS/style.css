@@ -1775,6 +1775,10 @@ body {
 		margin: 0 40px;
 	}
 
+	.fmHrOg .margin5 {
+		height: 0;
+	}
+
 	.fmHrOg .card {
 		min-width: 300px;
 		width: 100%;
@@ -1958,7 +1962,6 @@ body {
 
 body {
 	margin: 0;
-	margin-top: 0.5cm;
 	background-color: #FAF9F8;
 }
 
