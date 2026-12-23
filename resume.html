@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume</title>
+<link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css" />
+<link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap" rel="stylesheet" />
+<style>
+:root { --bg:#ffffff; --ink:#000000; --head:#3c87be; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { background:#adadad; color:var(--ink); font:9.5pt/1.55 Overpass, sans-serif; padding:24px 0; }
+.sheet { width:8.5in; max-width:100%; min-height:11in; margin:auto; background:var(--bg); padding:.35in .9in .9in; }
+a { color:inherit; text-decoration:none; }
+header { text-align:center; padding:.35in 0 .55in; }
+h1 { font-family:"ivypresto-display", serif; font-weight:100; font-style:normal; font-size:clamp(24px, 10vw, 35pt); line-height:1.15; color:var(--head); }
+main { display:grid; grid-template-columns:2.1fr 1fr; gap:.35in; align-items:start; }
+h2 { font:400 9pt "Overpass Mono", monospace; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+h2::after { content:""; width:34px; height:6px; background:var(--ink);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 3Q2.5 0 5 3T10 3' fill='none' stroke='black'/%3E%3C/svg%3E") repeat-x; }
+h3 { font-size:10.5pt; line-height:1.4; color:var(--head); margin-bottom:3px; }
+article { margin-bottom:26px; break-inside:avoid; }
+.job { display:grid; grid-template-columns:1.15in 1fr; gap:18px; }
+ul { list-style:none; margin-top:6px; }
+li { position:relative; }
+li::before { content:"·"; position:absolute; left:-9px; }
+aside h3:not(:first-child), aside h3 ~ p:last-child:not(.date) { margin-top:16px; }
+dt { font-weight:700; font-size:10.5pt; color:var(--head); }
+dd { margin-bottom:14px; }
+.subtitle { font-family:"ivypresto-display", serif; font-weight:100; font-style:italic; font-size:30pt; line-height:1.3; color:var(--head); }
+.back { font-family:"Overpass Mono", monospace; font-size:9pt; text-transform:uppercase; }
+.back:hover { text-decoration:underline; }
+@media (max-width:600px) {
+  body { padding:0; }
+  .sheet { padding:24px 20px; }
+  main, .job { grid-template-columns:1fr; gap:6px; }
+}
+@page { size:letter; margin:0; }
+@media print { body { padding:0; background:none; } .sheet { width:8.5in; } }
+@media print { .back { display:none; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+<a class="back" href="about.html">← Back</a>
+<header>
+    <h1>Elizabeth Dwenger.</h1>
+    <p class="subtitle">Data Scientist.</p>
+</header>
+<main>
+<div>
+  <h2>Experience</h2>
+  <article class="job">
+<h3>Blue Cross & Blue Shield of Minnesota</h3>
+<div><h3>Data Scientist</h3><p class="date">July 2026 - Present</p><ul><li>Built AI tools that make internal workflows faster.</li><li>Created dashboards to track key metrics.</li><li>Automated manual review processes.</li></ul></div>
+</article>
+  <article class="job">
+<h3>Blue Cross & Blue Shield of Minnesota</h3>
+<div><h3>Data Science Intern</h3><p class="date">June - August 2025</p><ul><li>Developed and deployed a machine learning service.</li><li>Used optimization to support resource planning.</li></ul></div>
+</article>
+  <article class="job">
+<h3>Uber</h3>
+<div><h3>Data Science Intern</h3><p class="date">July - December 2024</p><ul><li>Designed and analyzed experiments.</li><li>Studied the impact of policy changes.</li><li>Built reporting dashboards for stakeholders.</li></ul></div>
+</article>
+
+  <h2 style="margin-top:12px">Projects</h2>
+  <article class="job">
+<p><a href="computer-vision-skating.html">Portfolio Link</a></p>
+<div><h3>Computer Vision for Figure Skating</h3><p class="date">March - April 2025</p><ul><li>Built a computer vision tool to analyze movement in video.</li></ul></div>
+</article>
+  <article class="job">
+<p><a href="causal-policy-impact.html">Portfolio Link</a></p>
+<div><h3>Causal Policy Impact on Birth Rates</h3><p class="date">December 2024 - February 2025</p><ul><li>Studied how government policies affect population trends.</li></ul></div>
+</article>
+</div>
+<aside>
+  <h2>Education</h2>
+  <article>
+    <h3>MSc in Computer Science</h3><p>University of Tartu, Estonia</p><p class="date">September 2023 - May 2026</p>
+    <h3>BSc in Computer Science</h3><p>Vrije Universiteit Amsterdam, The Netherlands</p><p class="date">September 2020 - June 2023</p>
+    <p>Exchange: City University of Hong Kong</p>
+  </article>
+
+  <h2>Technical Skills</h2>
+  <dl>
+    <dt>Programming Languages</dt><dd>Python, SQL</dd>
+    <dt>ML &amp; Modeling</dt><dd>PyTorch, Scikit-Learn, XGBoost, Hugging Face, OpenCV, CVXPY</dd>
+    <dt>Cloud &amp; Infrastructure</dt><dd>AWS SageMaker, FastAPI</dd>
+    <dt>Experimentation</dt><dd>A/B testing, CUPED, multi-armed bandits, causal inference</dd>
+    <dt>Dashboarding</dt><dd>Tableau, Looker Studio</dd>
+    <dt>Languages</dt><dd>English, Estonian, Spanish</dd>
+  </dl>
+
+</aside>
+</main>
+</div>
+</body>
+</html>

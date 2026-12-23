@@ -1,0 +1,80 @@
+/* Stamp perforations: round bites instead of zigzags.
+   --r = hole radius, --s = distance between hole centres. */
+
+/* ---------- Images: white stamp frame, photo stays rectangular ---------- */
+.stamp-image,
+#card-main,
+.SelectedItemThumb,
+.moreItemThumb {
+   --r: 6px;
+   --s: 20px;
+   --frame: 16px;
+   border: var(--frame) solid #fff;
+
+   /* one layer per edge; only what all four keep stays visible */
+   mask:
+      radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) top / var(--s) 100% round no-repeat,
+      radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) bottom / var(--s) 100% round no-repeat,
+      radial-gradient(circle at 0 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) left / 100% var(--s) no-repeat round,
+      radial-gradient(circle at 100% 50%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) right / 100% var(--s) no-repeat round;
+   mask-composite: intersect;
+}
+
+#card-main,
+.SelectedItemThumb,
+.moreItemThumb {
+   background-size: cover;
+   background-repeat: no-repeat;
+}
+
+/* smaller stamp for the small hover thumbnails */
+.fmHrOg .moreItemThumb {
+   --r: 4px;
+   --s: 13px;
+   --frame: 9px;
+   padding: 0;
+}
+
+/* the mobile styles round the corners, which spoils the stamp shape */
+.fmHrOg .SelectedItemThumb,
+.fmHrOg .moreItemThumb {
+   border-radius: 0;
+}
+
+/* ---------- Section dividers: perforated top edge ---------- */
+.stamp-divider {
+   --r: 11px;
+   --s: 36px;
+   width: 100%;
+   height: 150px;
+   background-color: var(--stamp-color);
+   mask: radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) top / var(--s) 100% round no-repeat;
+}
+
+.dpkkqZ > .stamp-divider {
+   height: 125px;
+}
+
+.stamp-divider > .eQLETE,
+.stamp-divider > .filler,
+.stamp-divider > img {
+   display: none;
+}
+
+/* ---------- "Projects" link and arrow ---------- */
+/* shorten the hero by the nav height so its bottom stays on screen */
+.dpkkqZ {
+   height: calc(100vh - 70px);
+}
+
+/* sit lower, fully inside the dark band */
+.dpkkqZ .scrolldown {
+   bottom: 32px;
+}
+
+/* glide to the projects instead of jumping */
+@media (prefers-reduced-motion: no-preference) {
+   html {
+      scroll-behavior: smooth;
+   }
+}
