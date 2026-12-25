@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf6">
+    <title>Recipes | Elizabeth Dwenger</title>
+    <link rel="shortcut icon" type="image/x-icon" href="favicon2.png">
+    <link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css">
+    <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/bookshelf.css">
+    <link rel="stylesheet" href="CSS/recipes.css">
+    <link rel="stylesheet" href="CSS/site-navigation.css">
+    <link rel="stylesheet" href="CSS/stamp.css">
+    <script defer src="JavaScript/site-navigation.js"></script>
+    <script defer src="JavaScript/copy-email.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="site-nav-inner">
+                <a class="site-nav-brand" href="index.html">Elizabeth Dwenger</a>
+                <ul class="site-nav-items"><li><a class="site-nav-link" href="index.html">Projects</a></li><li class="site-nav-dropdown"><details><summary>Photography</summary><ul class="site-nav-submenu"><li><a href="photography.html">Portraits</a></li><li><a href="travel.html">Travel</a></li></ul></details></li><li class="site-nav-dropdown"><details><summary>Library</summary><ul class="site-nav-submenu"><li><a href="bookshelf.html">Bookshelf</a></li><li><a href="movies.html">Movies &amp; shows</a></li><li><a href="listening.html">Listening</a></li><li><a href="cards.html">Card games</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="bookmarks.html">Bookmarks</a></li></ul></details></li><li><a class="site-nav-link" href="about.html">About</a></li></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <span class="eyebrow">Personal cooking log</span>
+            <h1 id="page-title">Recipes</h1>
+            <p>Though I've been vegetarian since I was 8, I've only recently started properly cooking. These are some recipes I've tried and want to remember to make again (or want to try), and where to find them. Look for the cookbook (your library may have it!) or follow the link.</p>
+        </section>
+        <section class="recipe-filter-section" aria-labelledby="recipe-filter-title">
+            <h2 id="recipe-filter-title">Filter by category</h2>
+            <div class="recipe-tag-cloud" id="recipe-tag-cloud" role="group" aria-label="Filter recipes by category"></div>
+            <p class="recipe-filter-count" id="recipe-filter-count" aria-live="polite"></p>
+            <p class="recipe-empty-state" id="recipe-empty-state" hidden>No recipes have this category yet.</p>
+        </section>
+        <section class="year-section" aria-labelledby="books">
+            <div class="year-heading"><h2 id="books">From cookbooks</h2></div>
+            <ul class="recipes">
+                <!-- Copy one item per recipe. -->
+                <li data-tags="lunch dinner"><h3>Stir-Fried Asparagus with Shitake Mushrooms</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Stir-Fried Eggplant with Garlic-Basil Sauce</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Indian-Style Vegetable Curry with Potatoes and Cauliflower</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Sautéed Spinach with Chickpeas and Garlicky Yogurt</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Vegetable Bibimbap</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Creamless Creamy Tomato Soup</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Roasted Red Pepper Soup with Paprika and Cilantro Cream</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Curried Lentil Soup</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Ultimate Vegetarian Chili</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Mushroom Ravioli with Browned Butter, Sage, and Truffle Sauce</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Vegetarian Pad Thai</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Skillet Brown Rice and Beans with Corn and Fresh Tomatoes</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Brown Rice Bowls with Roasted Carrots, Kale, and Fried Eggs</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Red Rice and Quinoa Salad</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Tabbouleh</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Quinoa, Black Beans, and Mango Salad with Lime Dressing</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Canellini Beans with Roasted Red Peppers and Kale</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Tofu Bahn Mi</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Sizzling Bahn Xeo</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Soft Corn Tacos with Sweet Potato, Poblanos, and Corn</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Kale Caesar Salad</h3><p><cite>The Complete Vegetarian Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Fingerling Potato Salad with Sun-Dried Tomato Dressing</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="breakfast"><h3>Kale and Black Bean Breakfast Burritos</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Harira</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Brown Butter Lentil and Sweet Potato Salad</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="breakfast"><h3>Huevos Enfrijolados</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="breakfast"><h3>Cheesy Potato Breakfast Tacos</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Miso Eggplant Salad with Chickpeas</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="snack"><h3>Spicy Cucumbers with Yogurt, Lemon, and Herbs</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Crispy Mushroom Tacos</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Buffalo White Beans</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Vegan Tacos al Pastor</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Kung Pao Tofu</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Coconut Saag</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Sweet and Sour Cauliflower</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Creamy, Spicy Tomato Beans and Greens</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Brown Butter Bucatini with Charred Cabbage</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Dumplings with Chile Crisp</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Chana Masala</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Crisp Gnocchi with Brussels Sprouts and Brown Butter</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>One-Pot Vegetable Biryani</h3><p><cite>Veg Everything</cite> by Tanya Sichynsky</p></li>
+                <li data-tags="lunch dinner"><h3>Prosecco-Kale Risotto</h3><p><cite>Justine Cooks</cite> by Justine Doiron</p></li>
+                <li data-tags="desserts"><h3>Tiny Salted Tirimisu Cookies</h3><p><cite>Justine Cooks</cite> by Justine Doiron</p></li>
+                <li data-tags="lunch dinner"><h3>Eggplant-Wrapped Ricotta Gnocchi with Sage Butter</h3><p><cite>Ottolenghi: The Cookbook</cite> by Yotam Ottolenghi</p></li>
+                <li data-tags="lunch dinner"><h3>Chickpeas and Spinach with Honeyed Sweet Potato</h3><p><cite>Ottolenghi: The Cookbook</cite> by Yotam Ottolenghi</p></li>
+                <li data-tags="snack"><h3>Burnt Eggplant with Tahini</h3><p><cite>Plenty</cite> by Yotam Ottolenghi</p></li>
+                <li data-tags="snack"><h3>Marinated Buffalo Mozzarella and Tomatoes</h3><p><cite>Plenty</cite> by Yotam Ottolenghi</p></li>
+                <li data-tags="lunch dinner"><h3>Honey Roasted Carrots with Tahini Yogurt</h3><p><cite>Plenty More</cite> by Yotam Ottolenghi</p></li>   
+                <li data-tags="lunch dinner"><h3>Mushroom Bourguignon</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Grilled Potatoes with Garlic and Rosemary</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="breakfast"><h3>Sauteed Grape and Almond Butter Toast</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Philly-Style Broccoli Rabe</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>MLT</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Falafel</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Baja-Style Cauliflower Tacos</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Crisp and Creamy Kale Salad</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Green Goodness Salad with Tofu</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Sweet Potato Noodles with Shiitakes and Spinach</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Sesame Noodles with Sweet Peppers and Cucumbers</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Soba Noodles with Roasted Eggplant and Sesame</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Spicy Peanut Rice Noodle Bowl</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Mee Goreng</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Overstuffed Sweet Potatoes with Tofu and Thai Curry</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Sauteed Mushrooms with Shallots and Thyme</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Roasted Smashed Potatoes</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Vindaloo-Style Sweet Potatoes</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Brown Rice Onigiri with Spinach, Edamame, and Sesame</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Barley with Lentils, Mushrooms, and Tahini-Yogurt Sauce</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="lunch dinner"><h3>Bulgur and Chickpea, Spinach, and Za'atar</h3><p><cite>The Complete Plant-Based Cookbook</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Pear-Lavender Punch</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Lychee-Rose Spritzer</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Raspberry Lime Rickey</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Blackberry Gin and Tonic</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Cosmopolitan</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Aviation</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Spiced Cranberry-Orange Punch</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Ramos Gin Fizz</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Grapefruit-Rosemary Spritzer</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Pineapple-Makrut Buck</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Browned Butter and Maple Old-Fashioned</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Espresso Martini</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Tahini-Rose Russian</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Royal Berry</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Kiwi Blossom</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Just Peachy</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Pomegranate Spritzer</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Doctor's Orders</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Tamarind and Tonic</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Berry Old-Fashioned</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Strawberry Daiquiri</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Watermelon Margarita</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>The Sun Also Rises</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Peach-Strawberry Frose</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Frozen Watermelon Coolers</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Traverse City</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>BPJ</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+                <li data-tags="drinks"><h3>Caramalized Banana Old-Fashioned</h3><p><cite>Cocktails Illustrated</cite> by America's Test Kitchen</p></li>
+            </ul>
+        </section>
+        <section class="year-section" aria-labelledby="web">
+            <div class="year-heading"><h2 id="web">From the web</h2></div>
+            <ul class="recipes">
+                <li data-tags="lunch dinner"><h3><a href="https://naturallyella.com/black-bean-smash-burger/" target="_blank" rel="noopener noreferrer">Black Bean Smash Burger, In-N-Out Style</a></h3><p>naturallyella.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://naturallyella.com/sweet-corn-pasta/" target="_blank" rel="noopener noreferrer">Sweet Corn Pasta with Miso-Cream Sauce</a></h3><p>naturallyella.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://naturallyella.com/chickpea-curry-stuffed-pita/" target="_blank" rel="noopener noreferrer">Chickpea Curry Stuffed Pita</a></h3><p>naturallyella.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://www.loveandlemons.com/french-onion-pasta/" target="_blank" rel="noopener noreferrer">French Onion Pasta</a></h3><p>loveandlemons.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://sundaystack.substack.com/p/peach-n-corn-pesto-pasta-salad" target="_blank" rel="noopener noreferrer">Peach 'n' Corn Pesto Pasta Salad</a></h3><p>sundaystack.substack.com</p></li>
+                <li data-tags="snack"><h3><a href="https://ourtablescompany.substack.com/p/whipped-goat-cheese-with-honey-roasted" target="_blank" rel="noopener noreferrer">Whipped Goat Cheese with Honey-Roasted Figs</a></h3><p>ourtablescompany.substack.com</p></li>
+                <li data-tags="desserts"><h3><a href="https://thebakersalmanac.com/black-forest-mousse/" target="_blank" rel="noopener noreferrer">Black Forest Mousse</a></h3><p>thebakersalmanac.com</p></li>
+                <li data-tags="desserts"><h3><a href="https://e2bakesbrooklyn.com/2022/07/01/key-lime-pie-vlova-pavlova/" target="_blank" rel="noopener noreferrer">Key Lime Pavlova</a></h3><p>e2bakesbrooklyn.com</p></li>
+                <li data-tags="desserts"><h3><a href="https://abajillianrecipes.com/2023/12/26/eggnog-tiramisu/" target="_blank" rel="noopener noreferrer">Eggnog Tiramisu</a></h3><p>abajillianrecipes.com</p></li>
+                <li data-tags="desserts"><h3><a href="https://www.foodandwine.com/recipes/pumpkin-tiramisu" target="_blank" rel="noopener noreferrer">Pumpkin Tiramisu</a></h3><p>foodandwine.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://www.loveandlemons.com/okonomiyaki/" target="_blank" rel="noopener noreferrer">Okonomiyaki</a></h3><p>loveandlemons.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://minimalistbaker.com/easy-fattoush-salad-1-bowl/" target="_blank" rel="noopener noreferrer">Fattoush Salad</a></h3><p>minimalistbaker.com</p></li>
+                <li data-tags="breakfast"><h3><a href="https://minimalistbaker.com/easy-shakshuka-with-fresh-or-canned-tomatoes/" target="_blank" rel="noopener noreferrer">Shakshuka</a></h3><p>minimalistbaker.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://minimalistbaker.com/sweet-potato-chickpea-buddha-bowl/" target="_blank" rel="noopener noreferrer">Sweet Potato Chickpea Buddha Bowl</a></h3><p>minimalistbaker.com</p></li>
+                <li data-tags="snack"><h3><a href="https://minimalistbaker.com/bahn-mi-spring-rolls/" target="_blank" rel="noopener noreferrer">Bahn Mi Spring Rolls</a></h3><p>minimalistbaker.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://minimalistbaker.com/chickpea-sunflower-sandwich/" target="_blank" rel="noopener noreferrer">Chickpea Sunflower Sandwich</a></h3><p>minimalistbaker.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://cookieandkate.com/strawberry-basil-and-goat-cheese-panini/" target="_blank" rel="noopener noreferrer">Strawberry Basil and Goat Cheese Panini</a></h3><p>cookieandkate.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://cookieandkate.com/sweet-corn-and-black-bean-tacos/" target="_blank" rel="noopener noreferrer">Sweet Corn and Black Bean Tacos</a></h3><p>cookieandkate.com</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://www.redonline.co.uk/wellbeing/health/a522259/deliciously-ellas-roasted-aubergine-tahini-bowl/" target="_blank" rel="noopener noreferrer">Roasted Aubergine Tahini Bowl</a></h3><p>redonline.co.uk</p></li>
+                <li data-tags="lunch dinner"><h3><a href="https://plantbasedrdblog.com/2023/10/maple-balsamic-tofu-sandwich/" target="_blank" rel="noopener noreferrer">Maple Balsamic Tofu Sandwich</a></h3><p>plantbasedrdblog.com</p></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-wave stamp-divider" style="--stamp-color:#304965" aria-hidden="true">
+            <img src="SVG/footer-wave.svg" alt="" width="4350" height="150">
+        </div>
+        <div class="site-footer-inner">
+            <p class="site-footer-credit">Built (with ♡) by yours truly in Minneapolis &amp; Amsterdam</p>
+            <nav class="site-footer-links" aria-label="Footer links">
+                <span class="copy-email-wrap">
+                    <button class="copy-email-button little-wave-dark" type="button" data-copy-email="edwenger2@gmail.com">Email</button>
+                    <span class="copy-email-tooltip" role="tooltip" aria-live="polite">Click to copy email</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.instagram.com/elizabethdwenger/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/elizabeth-dwenger" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/elizabeth-dwenger/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        const recipeCategories = ["breakfast", "lunch", "snack", "dinner", "drinks", "desserts"];
+        const recipeItems = [...document.querySelectorAll(".recipes li")];
+        const recipeTagCloud = document.querySelector("#recipe-tag-cloud");
+        const recipeFilterCount = document.querySelector("#recipe-filter-count");
+        const recipeEmptyState = document.querySelector("#recipe-empty-state");
+        let activeRecipeCategory = "";
+
+        function createRecipeFilterButton(category, label) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "recipe-tag-button";
+            button.dataset.category = category;
+            button.setAttribute("aria-pressed", String(activeRecipeCategory === category));
+            button.textContent = label;
+            return button;
+        }
+
+        recipeTagCloud.append(createRecipeFilterButton("", `All ${recipeItems.length}`));
+        recipeCategories.forEach((category) => {
+            recipeTagCloud.append(createRecipeFilterButton(category, `#${category}`));
+        });
+
+        for (const recipe of recipeItems) {
+            const tags = document.createElement("div");
+            tags.className = "recipe-tags";
+            tags.setAttribute("aria-label", "Categories");
+            recipe.dataset.tags.split(/\s+/).forEach((category) => {
+                const tag = document.createElement("span");
+                tag.textContent = `#${category}`;
+                tags.append(tag);
+            });
+            recipe.append(tags);
+        }
+
+        function filterRecipes() {
+            let visibleCount = 0;
+            for (const recipe of recipeItems) {
+                recipe.hidden = activeRecipeCategory !== ""
+                    && !recipe.dataset.tags.split(/\s+/).includes(activeRecipeCategory);
+                if (!recipe.hidden) visibleCount += 1;
+            }
+
+            document.querySelectorAll(".year-section").forEach((section) => {
+                section.hidden = !section.querySelector(".recipes li:not([hidden])");
+            });
+            recipeFilterCount.textContent = `${visibleCount} ${visibleCount === 1 ? "recipe" : "recipes"}`;
+            recipeEmptyState.hidden = visibleCount !== 0;
+
+            recipeTagCloud.querySelectorAll("button[data-category]").forEach((button) => {
+                button.setAttribute("aria-pressed", String(button.dataset.category === activeRecipeCategory));
+            });
+        }
+
+        recipeTagCloud.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-category]");
+            if (!button) return;
+
+            activeRecipeCategory = button.dataset.category;
+            filterRecipes();
+        });
+
+        filterRecipes();
+    </script>
+    </body>
+</html>

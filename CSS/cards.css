@@ -1,0 +1,24 @@
+.hand { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.card { width: 13rem; height: 19rem; color: var(--navy); }
+.card.red { color: #a8323e; }
+.side { display: flex; flex-direction: column; width: 100%; height: 100%; border: 1px solid var(--rule); border-radius: 12px; background: #fff; box-shadow: 0 2px 6px #00000014; animation: flip .3s ease-out; }
+.side[hidden] { display: none; }
+.back { align-items: center; justify-content: center; gap: 1rem; outline: 2px solid currentColor; outline-offset: -10px; color: inherit; font: inherit; cursor: pointer; }
+.back:focus-visible { outline: 4px solid var(--teal); }
+.suit { font-size: 4.5rem; line-height: 1; }
+.name { font: 300 2rem var(--serif); }
+.face { padding: 1rem; overflow-y: auto; }
+.face h3 { margin: 0 0 .5rem; font-size: 1.8rem; }
+.face p { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.face a { margin-top: auto; }
+.turn { align-self: flex-start; margin-top: .5rem; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
+@keyframes flip { from { transform: rotateY(90deg); } to { transform: none; } }
+
+/* Playing card corners */
+.card { width: 14rem; height: 20rem; }
+.side { position: relative; }
+.side::before, .side::after { content: var(--corner); position: absolute; white-space: pre; text-align: center; font: 400 1.35rem/1.05 var(--serif); pointer-events: none; }
+.side::before { top: .9rem; left: .9rem; }
+.side::after { right: .9rem; bottom: .9rem; transform: rotate(180deg); }
+.back { outline: 1px solid var(--rule); outline-offset: -2.9rem; }
+.face { padding: 3.5rem 1.5rem; }

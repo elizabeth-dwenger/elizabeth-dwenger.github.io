@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf6">
+    <title>Postcards | Elizabeth Dwenger</title>
+    <link rel="shortcut icon" type="image/x-icon" href="favicon2.png">
+    <link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css">
+    <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/bookshelf.css">
+    <link rel="stylesheet" href="CSS/timeline.css">
+    <link rel="stylesheet" href="CSS/site-navigation.css">
+    <link rel="stylesheet" href="CSS/stamp.css">
+    <script defer src="JavaScript/site-navigation.js"></script>
+    <script defer src="JavaScript/copy-email.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="site-nav-inner">
+                <a class="site-nav-brand" href="index.html">Elizabeth Dwenger</a>
+                <ul class="site-nav-items"><li><a class="site-nav-link" href="index.html">Projects</a></li><li class="site-nav-dropdown"><details><summary>Photography</summary><ul class="site-nav-submenu"><li><a href="photography.html">Portraits</a></li><li><a href="travel.html">Travel</a></li></ul></details></li><li class="site-nav-dropdown"><details><summary>Library</summary><ul class="site-nav-submenu"><li><a href="bookshelf.html">Bookshelf</a></li><li><a href="movies.html">Movies &amp; shows</a></li><li><a href="listening.html">Listening</a></li><li><a href="cards.html">Card games</a></li><li><a href="bookmarks.html">Bookmarks</a></li></ul></details></li><li><a class="site-nav-link" href="timeline.html">Timeline</a></li><li><a class="site-nav-link" href="about.html">About</a></li></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <span class="eyebrow">Life since 2020</span>
+            <h1 id="page-title">Postcards</h1>
+            <p>I tried to go through my camera roll and find the most important moments of my life as of the past couple of years. What I ended up with was mostly a timeline of my travels, with I'm sure many places forgotten. I've taken a backseat on traveling, but it's fun to scroll through.</p>
+            <!-- <a class="storygraph-link" href="timeline.html">View as a timeline</a> -->
+        </section>
+        <div class="trip" id="trip"><div class="postcard" id="postcard"></div></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-wave stamp-divider" style="--stamp-color:#304965" aria-hidden="true">
+            <img src="SVG/footer-wave.svg" alt="" width="4350" height="150">
+        </div>
+        <div class="site-footer-inner">
+            <p class="site-footer-credit">Built (with ♡) by yours truly in Minneapolis &amp; Amsterdam</p>
+            <nav class="site-footer-links" aria-label="Footer links">
+                <span class="copy-email-wrap">
+                    <button class="copy-email-button little-wave-dark" type="button" data-copy-email="edwenger2@gmail.com">Email</button>
+                    <span class="copy-email-tooltip" role="tooltip" aria-live="polite">Click to copy email</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.instagram.com/elizabethdwenger/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/elizabeth-dwenger" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/elizabeth-dwenger/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="JavaScript/timeline-data.js"></script>
+<script src="JavaScript/postcards.js"></script>
+</body>
+</html>

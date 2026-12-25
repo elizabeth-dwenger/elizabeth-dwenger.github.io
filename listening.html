@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafaf6">
+    <title>Listening | Elizabeth Dwenger</title>
+    <link rel="shortcut icon" type="image/x-icon" href="favicon2.png">
+    <link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css">
+    <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/bookshelf.css">
+    <link rel="stylesheet" href="CSS/library.css">
+    <link rel="stylesheet" href="CSS/site-navigation.css">
+    <link rel="stylesheet" href="CSS/stamp.css">
+    <script defer src="JavaScript/site-navigation.js"></script>
+    <script defer src="JavaScript/copy-email.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="site-nav-inner">
+                <a class="site-nav-brand" href="index.html">Elizabeth Dwenger</a>
+                <ul class="site-nav-items"><li><a class="site-nav-link" href="index.html">Projects</a></li><li class="site-nav-dropdown"><details><summary>Photography</summary><ul class="site-nav-submenu"><li><a href="photography.html">Portraits</a></li><li><a href="travel.html">Travel</a></li></ul></details></li><li class="site-nav-dropdown"><details><summary>Library</summary><ul class="site-nav-submenu"><li><a href="bookshelf.html">Bookshelf</a></li><li><a href="movies.html">Movies &amp; shows</a></li><li><a href="listening.html">Listening</a></li><li><a href="bookmarks.html">Bookmarks</a></li></ul></details></li><li><a class="site-nav-link" href="about.html">About</a></li></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <span class="eyebrow">Personal listening log</span>
+            <h1 id="page-title">Listening</h1>
+            <p>Albums and podcasts I've had on, arranged by year. Hover or tap a title to see its artwork.</p>
+        </section>
+        <div class="filters" role="group" aria-label="Filter by type">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="Albums" aria-pressed="false">Albums</button>
+            <button type="button" data-filter="Podcasts" aria-pressed="false">Podcasts</button>
+        </div>
+        <div id="library" data-hover-only></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-wave stamp-divider" style="--stamp-color:#304965" aria-hidden="true">
+            <img src="SVG/footer-wave.svg" alt="" width="4350" height="150">
+        </div>
+        <div class="site-footer-inner">
+            <p class="site-footer-credit">Built (with ♡) by yours truly in Minneapolis &amp; Amsterdam</p>
+            <nav class="site-footer-links" aria-label="Footer links">
+                <span class="copy-email-wrap">
+                    <button class="copy-email-button little-wave-dark" type="button" data-copy-email="edwenger2@gmail.com">Email</button>
+                    <span class="copy-email-tooltip" role="tooltip" aria-live="polite">Click to copy email</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.instagram.com/elizabethdwenger/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/elizabeth-dwenger" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/elizabeth-dwenger/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Sample entries: replace with your own. rating (0 to 5), date and cover are optional.
+        const entries = [
+            { title: "Sample album", by: "Artist name", type: "Albums", date: "2026-12-01", rating: 4, cover: "JPG/listening-covers/sample.jpg" },
+            { title: "Upgrade", by: "Relay", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/upgrade.jpeg" },
+            { title: "Strength to Build", by: "Chelsey Rose", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/strength-to-build.jpeg" },
+            { title: "#maailmanaba", by: "EVN", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/maailmanaba.jpeg" },
+            { title: "Wine About It", by: "QTCinderella and Valkyrae", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/wine-about-it.jpeg" },
+            { title: "If Books Could Kill", by: "Michael Hobbes and Peter Shamshiri", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/if-books-could-kill.png" },
+            { title: "The Journal", by: "The Wall Street Journal", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/the-journal.jpg" },
+            { title: "Lemonade Stand", by: "Vox Media Podcast Network", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/lemonade-stand.webp" },
+            { title: "Waveform", by: "Marques Brownlee", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/waveform.jpg" },
+            { title: "The Runthrough", by: "Adam Rippon, Ashley Wagner and Sarah Hughes", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/the-runthrough.jpeg" },
+            { title: "Cortex", by: "CGP Grey and Myke Hurley", type: "Podcasts", date: "2026-10-20", cover: "JPG/listening-covers/cortex.jpeg" }
+        ];
+    </script>
+    <script src="JavaScript/library.js"></script>
+</body>
+</html>

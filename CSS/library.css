@@ -1,0 +1,16 @@
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filters button { padding: .4rem 1rem; border: 1px solid var(--navy); border-radius: 999px; background: transparent; color: var(--navy); font: inherit; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--navy); color: var(--paper); }
+.log { margin: 0; padding: 0; list-style: none; }
+.log-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; width: 100%; padding: .7rem 0; border: 0; border-bottom: 1px dotted var(--rule); background: none; color: var(--ink); font: inherit; text-align: left; cursor: default; }
+.log-title { font-family: var(--serif); font-size: 1.25rem; }
+.log-by, .log-meta { color: var(--muted); font-size: .85rem; }
+.log-line { flex: 1; min-width: 1rem; }
+.log-cover { display: none; width: 9rem; border-radius: 3px; box-shadow: 0 6px 18px #0003; }
+.log-row.is-open .log-cover { display: block; flex-basis: 9rem; margin-top: .5rem; }
+.log-row[aria-expanded] { cursor: pointer; }
+.log-row:focus-visible, .filters button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+@media (hover: hover) {
+    .log-row:hover .log-cover, .log-row:focus-visible .log-cover { display: block; position: absolute; z-index: 10; left: 40%; top: 50%; margin: 0; transform: translateY(-50%) rotate(2deg); pointer-events: none; }
+    .log-row:hover .log-title { color: var(--teal); }
+}
