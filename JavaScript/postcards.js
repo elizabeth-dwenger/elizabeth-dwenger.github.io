@@ -2,6 +2,12 @@ const trip = document.querySelector("#trip");
 const card = document.querySelector("#postcard");
 const sorted = [...events].sort((a, b) => order(b.start).localeCompare(order(a.start)));
 
+sorted.forEach(({ stamp }) => {
+    if (!stamp) return;
+    const image = new Image();
+    image.src = stamp;
+});
+
 function draw(event) {
     const stamp = make("div", "stamp-frame");
     const picture = make("div", "stamp-picture", (event.place || "?").charAt(0));
