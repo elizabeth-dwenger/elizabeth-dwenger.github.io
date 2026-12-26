@@ -150,14 +150,14 @@ h2 {
 .deStijl {
 	height: 18.385vw;
 	background-size: cover;
-	background-image: url(../JPG/deStijlcoverIMG.png);
+	background-image: url(../assets/images/projects/de-stijl/deStijlcoverIMG.png);
 	background-repeat: no-repeat
 }
 
 .deStijl:hover {
 	height: 18.385vw;
 	background-size: cover;
-	background-image: url(../JPG/hover_deStijlcoverIMG.png);
+	background-image: url(../assets/images/projects/de-stijl/hover_deStijlcoverIMG.png);
 	background-repeat: no-repeat
 }
 
@@ -191,28 +191,28 @@ h3 {
 .cSorter {
 	height: 20.54vw;
 	background-size: cover;
-	background-image: url(../JPG/C++/Output.png);
+	background-image: url(../assets/images/projects/c-plus-plus/Output.png);
 	background-repeat: no-repeat
 }
 
 .cSorter:hover {
 	height: 20.54vw;
 	background-size: cover;
-	background-image: url(../JPG/C++/hover_Output.png);
+	background-image: url(../assets/images/projects/c-plus-plus/hover_Output.png);
 	background-repeat: no-repeat
 }
 
 .portfolio {
 	height: 23.54vw;
 	background-size: cover;
-	background-image: url(../JPG/portfolioCoverIMG.png);
+	background-image: url(../assets/images/projects/portfolio/portfolioCoverIMG.png);
 	background-repeat: no-repeat
 }
 
 .portfolio:hover {
 	height: 23.54vw;
 	background-size: cover;
-	background-image: url(../JPG/hover_portfolioCoverIMG.png);
+	background-image: url(../assets/images/projects/portfolio/hover_portfolioCoverIMG.png);
 	background-repeat: no-repeat
 }
 
@@ -244,28 +244,28 @@ h3 {
 .animalWebpage {
 	height: 18.385vw;
 	background-size: cover;
-	background-image: url(../JPG/shelterIndex_ss.png);
+	background-image: url(../assets/images/projects/animal-shelter/shelterIndex_ss.png);
 	background-repeat: no-repeat
 }
 
 .animalWebpage:hover {
 	height: 18.385vw;
 	background-size: cover;
-	background-image: url(../JPG/hover_shelterIndex_ss.png);
+	background-image: url(../assets/images/projects/animal-shelter/hover_shelterIndex_ss.png);
 	background-repeat: no-repeat
 }
 
 .appDesign {
 	height: 23.54vw;
 	background-size: cover;
-	background-image: url(../JPG/AppScreenshots/MultiScreen_HealthAppSS.png);
+	background-image: url(../assets/images/projects/app-screenshots/MultiScreen_HealthAppSS.png);
 	background-repeat: no-repeat
 }
 
 .appDesign:hover {
 	height: 23.54vw;
 	background-size: cover;
-	background-image: url(../JPG/AppScreenshots/hover_HealthAppSS.png);
+	background-image: url(../assets/images/projects/app-screenshots/hover_HealthAppSS.png);
 	background-repeat: no-repeat
 }
 

@@ -10,17 +10,23 @@ const stampPattern = /(\bstamp:\s*")([^"]+)(")/g;
 const data = fs.readFileSync(dataPath, "utf8");
 const replacements = new Map();
 const availableReplacements = new Map();
+const thumbnailPrefix = "assets/images/postcards/thumbnails/";
 
 for (const match of data.matchAll(stampPattern)) {
     const source = match[2];
-    if (source.startsWith("JPG/postcard-thumbnails/")) continue;
-    if (!source.startsWith("JPG/") || source.split("/").includes("..")) {
+    if (!source.startsWith("assets/images/") || source.split("/").includes("..")) {
         throw new Error(`Unexpected postcard image path: ${source}`);
+    }
+    if (source.startsWith(thumbnailPrefix)) {
+        if (!fs.existsSync(path.resolve(root, source))) {
+            console.warn(`Skipping missing postcard image: ${source}`);
+        }
+        continue;
     }
 
     replacements.set(
         source,
-        `JPG/postcard-thumbnails/${source.slice("JPG/".length)}`
+        `${thumbnailPrefix}${source.slice("assets/images/".length)}`
     );
 }
 

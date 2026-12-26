@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fafaf6">
     <meta name="description" content="A bookshelf of finished books, organized by year.">
-    <link rel="shortcut icon" type="image/x-icon" href="favicon2.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/brand/favicon2.png">
     <link rel="stylesheet" href="https://use.typekit.net/tvl4zck.css">
     <link href="https://fonts.googleapis.com/css?family=Overpass+Mono:400,700|Overpass:400,700&amp;display=swap"
         rel="stylesheet">
@@ -61,7 +61,7 @@
 
     <footer class="site-footer">
         <div class="site-footer-wave stamp-divider" style="--stamp-color:#304965" aria-hidden="true">
-            <img src="SVG/footer-wave.svg" alt="" width="4350" height="150">
+            <img src="assets/images/ui/footer-wave.svg" alt="" width="4350" height="150">
         </div>
         <div class="site-footer-inner">
             <p class="site-footer-credit">Built (with ♡) by yours truly in Minneapolis &amp; Amsterdam<br></p>
@@ -85,7 +85,7 @@
     </footer>
 
     <script>
-        // Add cover files in JPG/bookshelf-covers/ and set cover to that relative path.
+        // Add cover files in assets/images/books/ and set cover to that relative path.
         // Every entry has an editable sample color; change its hex code to customize that spine.
         // The 12 read entries without Date Read use their Date Added year.
         const books = [
@@ -407,7 +407,7 @@
                         placeholder.hidden = false;
                     });
                     if (!toRead) {
-                        image.src = `JPG/bookshelf-covers/${encodeURIComponent(book.cover)}`;
+                        image.src = `assets/images/books/${encodeURIComponent(book.cover)}`;
                         image.hidden = false;
                     }
                 }
@@ -418,7 +418,7 @@
                     button.setAttribute("aria-label", `${statusLabel}${isOpen ? "Hide" : "Reveal"} cover for ${book.title} by ${book.author}`);
                     cover.setAttribute("aria-hidden", String(!isOpen));
                     if (isOpen && toRead && book.cover && !image.hasAttribute("src")) {
-                        image.src = `JPG/bookshelf-covers/${encodeURIComponent(book.cover)}`;
+                        image.src = `assets/images/books/${encodeURIComponent(book.cover)}`;
                         image.hidden = false;
                     }
                 });
