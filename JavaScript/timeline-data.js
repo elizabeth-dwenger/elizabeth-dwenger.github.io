@@ -1,7 +1,7 @@
 // Placeholder events: replace with your own.
 // start / end: "YYYY" or "YYYY-MM". end: "now" for ongoing. Everything but start and text is optional.
 const events = [
-    { start: "2026-12", text: "Started working part time as a ice skating instructor.", place: "Minnesota" },
+    // { start: "2026-12", text: "Started working part time as a ice skating instructor.", place: "Minnesota" },
     { start: "2026-10", text: "Graduated in Lisbon.", place: "Lisbon, Portugal", color: "#4f91cd", stamp: "assets/images/postcards/thumbnails/lisbon_graduation.jpg" },
     { start: "2026-07", end: "now", text: "Started working full time at Blue Cross.", place: "Minnesota", color: "#4f91cd" },
     { start: "2026-07", text: "Returned to Minnesota and got King (my cat). For now, I'm all traveled out. The only travels I have planned currently are to visit friends.", place: "Minnesota", color: "#4f91cd", stamp: "assets/images/postcards/thumbnails/king2.jpg" },
