@@ -16,6 +16,17 @@ document.head.append(detailStyle);
 
 const statusNames = { "read": "Read", "currently-reading": "Currently reading", "to-read": "To read" };
 
+function isAlmostWhite(hexColor) {
+    const hex = hexColor.slice(1);
+    if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return false;
+    const digits = hex.length === 3 ? [...hex].map((digit) => digit + digit) : hex.match(/../g);
+    const luminance = digits
+        .map((digit) => parseInt(digit, 16) / 255)
+        .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+        .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+    return luminance >= 0.7;
+}
+
 document.querySelectorAll(".year-section").forEach((section) => {
     const panel = document.createElement("div");
     panel.className = "book-detail";
@@ -38,6 +49,8 @@ document.querySelectorAll(".year-section").forEach((section) => {
             const info = { ...book, ...bookDetails[book.title] };
             const title = document.createElement("h3");
             title.textContent = info.title;
+            const bookColor = button.style.getPropertyValue("--book-color");
+            title.style.color = isAlmostWhite(bookColor) ? "#000000" : bookColor;
             const author = document.createElement("p");
             author.textContent = info.author;
             const facts = document.createElement("p");
